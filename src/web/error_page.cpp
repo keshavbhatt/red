@@ -1,5 +1,7 @@
 #include "web/error_page.h"
 
+#include <QCoreApplication>
+
 using namespace Qt::StringLiterals;
 
 namespace red::web {
@@ -51,7 +53,7 @@ QString errorPageHtml(bool dark, const QString& title, const QString& detail)
     </div>
     <h1>{{TITLE}}</h1>
     <p>{{DETAIL}}</p>
-    <button onclick="try{window.__red.bridge.retry()}catch(e){location.href='https://www.youtube.com/'}">Try again</button>
+    <button onclick="try{window.__red.bridge.retry()}catch(e){location.href='https://www.youtube.com/'}">{{RETRY}}</button>
   </div>
 </body></html>)HTML"_s;
 
@@ -63,6 +65,7 @@ QString errorPageHtml(bool dark, const QString& title, const QString& detail)
     html.replace(u"{{PRIMARYHOVER}}"_s, primaryHover);
     html.replace(u"{{PRIMARYTEXT}}"_s, primaryText);
     html.replace(u"{{RING}}"_s, ring);
+    html.replace(u"{{RETRY}}"_s, QCoreApplication::translate("ErrorPage", "Try again").toHtmlEscaped());
     html.replace(u"{{TITLE}}"_s, title.toHtmlEscaped());
     html.replace(u"{{DETAIL}}"_s, detail.toHtmlEscaped());
     return html;

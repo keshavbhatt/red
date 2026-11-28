@@ -35,6 +35,13 @@ enum class StartPage
     LastVisited,
 };
 
+enum class InterfaceLanguage
+{
+    System,
+    English,
+    PortugueseBrazil,
+};
+
 /// Which mode a new launch opens in (Settings > General). A mode asked for on
 /// the command line wins over it.
 enum class StartMode
@@ -189,6 +196,8 @@ public:
     void setDownloadsPanelOpen(bool open);
 
     // general/
+    [[nodiscard]] InterfaceLanguage interfaceLanguage() const;
+    void setInterfaceLanguage(InterfaceLanguage language);
     [[nodiscard]] StartMode startMode() const;
     void setStartMode(StartMode mode);
     /// The mode a launch opens in: startMode() with LastUsed resolved.

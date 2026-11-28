@@ -2,6 +2,7 @@
 
 #include "core/downloads/media_info.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 
 using namespace Qt::StringLiterals;
@@ -24,21 +25,21 @@ QString stateLabel(DownloadState state)
 {
     switch (state) {
     case DownloadState::Queued:
-        return u"Queued"_s;
+        return QCoreApplication::translate("DownloadJob", "Queued");
     case DownloadState::Probing:
-        return u"Starting"_s;
+        return QCoreApplication::translate("DownloadJob", "Starting");
     case DownloadState::Downloading:
-        return u"Downloading"_s;
+        return QCoreApplication::translate("DownloadJob", "Downloading");
     case DownloadState::Processing:
-        return u"Processing"_s;
+        return QCoreApplication::translate("DownloadJob", "Processing");
     case DownloadState::Paused:
-        return u"Paused"_s;
+        return QCoreApplication::translate("DownloadJob", "Paused");
     case DownloadState::Completed:
-        return u"Finished"_s;
+        return QCoreApplication::translate("DownloadJob", "Finished");
     case DownloadState::Failed:
-        return u"Failed"_s;
+        return QCoreApplication::translate("DownloadJob", "Failed");
     case DownloadState::Cancelled:
-        return u"Cancelled"_s;
+        return QCoreApplication::translate("DownloadJob", "Cancelled");
     }
     return {};
 }
@@ -58,17 +59,18 @@ QString DownloadJob::statusLine() const
 {
     switch (state) {
     case DownloadState::Queued:
-        return u"Queued"_s;
+        return stateLabel(state);
     case DownloadState::Probing:
-        return u"Reading video info…"_s;
+        return QCoreApplication::translate("DownloadJob", "Reading video info…");
     case DownloadState::Downloading: {
         QString line;
         if (totalBytes > 0) {
-            line = u"%1 of %2"_s.arg(formatBytes(downloadedBytes), formatBytes(totalBytes));
+            line = QCoreApplication::translate("DownloadJob", "%1 of %2", "downloaded size")
+                       .arg(formatBytes(downloadedBytes), formatBytes(totalBytes));
         } else if (downloadedBytes > 0) {
             line = formatBytes(downloadedBytes);
         } else {
-            line = u"Starting…"_s;
+            line = QCoreApplication::translate("DownloadJob", "Starting…");
         }
         if (bytesPerSecond > 0) {
             line += u" · %1/s"_s.arg(formatBytes(static_cast<qint64>(bytesPerSecond)));
@@ -77,31 +79,34 @@ QString DownloadJob::statusLine() const
             line += u" · %1"_s.arg(formatDuration(etaSeconds));
         }
         if (itemCount > 1) {
-            line += u" · %1 of %2"_s.arg(itemIndex).arg(itemCount);
+            line += u" · "_s + QCoreApplication::translate("DownloadJob", "%1 of %2", "playlist items")
+                                   .arg(itemIndex).arg(itemCount);
         }
         return line;
     }
     case DownloadState::Processing:
-        return stage.isEmpty() ? u"Processing…"_s : stage + u"…"_s;
+        return stage.isEmpty() ? QCoreApplication::translate("DownloadJob", "Processing…") : stage + u"…"_s;
     case DownloadState::Paused:
         if (totalBytes > 0) {
-            return u"Paused · %1 of %2"_s.arg(formatBytes(downloadedBytes), formatBytes(totalBytes));
+            return QCoreApplication::translate("DownloadJob", "Paused · %1 of %2")
+                .arg(formatBytes(downloadedBytes), formatBytes(totalBytes));
         }
-        return u"Paused"_s;
+        return stateLabel(state);
     case DownloadState::Completed: {
-        QString line = u"Finished"_s;
+        QString line = stateLabel(state);
         if (totalBytes > 0) {
             line += u" · "_s + formatBytes(totalBytes);
         }
         if (itemCount > 1) {
-            line += u" · %1 items"_s.arg(itemCount);
+            line += u" · "_s + QCoreApplication::translate("DownloadJob", "%n items", nullptr, itemCount);
         }
         return line;
     }
     case DownloadState::Failed:
-        return error.isEmpty() ? u"Failed"_s : u"Failed · "_s + error;
+        return error.isEmpty() ? stateLabel(state)
+                               : QCoreApplication::translate("DownloadJob", "Failed · %1").arg(error);
     case DownloadState::Cancelled:
-        return u"Cancelled"_s;
+        return stateLabel(state);
     }
     return {};
 }
