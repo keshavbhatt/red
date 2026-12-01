@@ -1,5 +1,6 @@
 #include "core/downloads/engine_spec.h"
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QDir>
 #include <QFile>
@@ -203,7 +204,7 @@ QString ffmpegInstallHint()
     if (id.contains(u"debian"_s) || id.contains(u"ubuntu"_s)) {
         return u"sudo apt install ffmpeg"_s;
     }
-    return u"install the ffmpeg package with your package manager"_s;
+    return QCoreApplication::translate("DownloadEngine", "install the ffmpeg package with your package manager");
 }
 
 QProcessEnvironment engineProcessEnvironment()

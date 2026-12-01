@@ -76,5 +76,6 @@ red_add_test(tst_web_scripts         tst_web_scripts.cpp         red_web GUI)
 target_link_libraries(tst_web_scripts PRIVATE Qt6::Qml)
 # app / ui
 red_add_test(tst_cli_options         tst_cli_options.cpp         red_app)
+red_add_test(tst_localization        tst_localization.cpp        red_app GUI)
 red_add_test(tst_single_instance     tst_single_instance.cpp     red_app)
 red_add_test(tst_smoke               tst_smoke.cpp               red_ui GUI)

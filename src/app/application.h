@@ -3,6 +3,7 @@
 #include "app/cli_options.h"
 
 #include <QApplication>
+#include <QTranslator>
 
 #include <memory>
 #include <optional>
@@ -64,6 +65,7 @@ private:
     bool m_gpuTrialActive = false;
     std::unique_ptr<SingleInstance> m_instance;
     std::unique_ptr<core::Settings> m_settings;
+    QTranslator m_translator;
     std::unique_ptr<core::ThemeService> m_theme;
 };
 

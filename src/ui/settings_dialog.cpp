@@ -244,6 +244,19 @@ QWidget* SettingsDialog::buildGeneral()
     });
     f->addRow(tr("When closing the window"), m_closeAction);
 
+    auto* language = new QWidget(this);
+    auto* languageForm = form(language);
+    m_languageChoice = new QComboBox(language);
+    m_languageChoice->addItem(tr("System default"), static_cast<int>(core::InterfaceLanguage::System));
+    // Keep the language names readable in their own language.
+    m_languageChoice->addItem(u"English"_s, static_cast<int>(core::InterfaceLanguage::English));
+    m_languageChoice->addItem(u"Português (Brasil)"_s, static_cast<int>(core::InterfaceLanguage::PortugueseBrazil));
+    connect(m_languageChoice, &QComboBox::currentIndexChanged, this, [this](int) {
+        m_settings.setInterfaceLanguage(static_cast<core::InterfaceLanguage>(m_languageChoice->currentData().toInt()));
+    });
+    languageForm->addRow(tr("Interface language"), m_languageChoice);
+    languageForm->addRow(mutedLabel(tr("Language changes take effect after you quit and reopen Red."), language));
+
     auto* integration = new QWidget(this);
     auto* v = new QVBoxLayout(integration);
     v->setContentsMargins(0, 0, 0, 0);
@@ -292,7 +305,8 @@ QWidget* SettingsDialog::buildGeneral()
 
     return wrapPage(
         tr("General"), tr("How Red starts, closes and sits on your desktop."),
-        {makeCard(tr("Startup and window"), startup), makeCard(tr("Desktop integration"), integration)});
+        {makeCard(tr("Startup and window"), startup), makeCard(tr("Language"), language),
+         makeCard(tr("Desktop integration"), integration)});
 }
 
 QWidget* SettingsDialog::buildAppearance()
@@ -775,6 +789,8 @@ void SettingsDialog::loadValues()
     const QSignalBlocker b0(m_startMode), b1(m_startPage), b2(m_closeAction), b3(m_theme_), b4(m_zoom),
         b5(m_scale), b6(m_codec), b7(m_miniSize), b8(m_quality), b9(m_container), b10(m_audioFormat),
         b11(m_concurrent), b12(m_speedLimit), b13(m_hwAccel), b14(m_signInUa), b15(m_pattern);
+    const QSignalBlocker languageBlocker(m_languageChoice);
+    m_languageChoice->setCurrentIndex(m_languageChoice->findData(static_cast<int>(m_settings.interfaceLanguage())));
     m_startMode->setCurrentIndex(m_startMode->findData(static_cast<int>(m_settings.startMode())));
     m_startPage->setCurrentIndex(m_startPage->findData(static_cast<int>(m_settings.startPage())));
     m_closeAction->setCurrentIndex(m_closeAction->findData(static_cast<int>(m_settings.closeAction())));
