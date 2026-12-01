@@ -135,6 +135,18 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="10.4.1" date="2026-12-01" type="stable">
+      <description>
+        <p>Videos play through again, and a Wayland start-up fix.</p>
+        <ul>
+          <li>Videos no longer stop after about a minute with "Something went wrong"</li>
+          <li>After YouTube's ad blocker notice is closed, the video carries on playing by itself</li>
+          <li>Red no longer closes right after it opens on Wayland when no X11 display is available; it falls back to software rendering</li>
+          <li>TV mode no longer claims a video needs DRM when it fails to start, and suggests YouTube mode</li>
+          <li>Ad blocking is harder to detect</li>
+        </ul>
+      </description>
+    </release>
     <release version="10.4.0" date="2026-11-04" type="stable">
       <description>
         <p>Other apps by the same developer, in About.</p>

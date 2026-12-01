@@ -3,7 +3,7 @@
 All notable changes to Red. The format follows [Keep a Changelog](https://keepachangelog.com/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [10.4.1] - unreleased
+## [10.4.1] - 2026-12-01
 
 ### Fixed
 - **Videos stopping after about a minute**: playback could stop around the one minute mark with
