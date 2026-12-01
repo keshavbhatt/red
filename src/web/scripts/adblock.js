@@ -7,7 +7,9 @@
 //           playerAds, *AdRenderer / adSlotRenderer); YouTube's #movie_player
 //           element and its ad-showing class; ytd-enforcement-message-view-model;
 //           mealbarPromoRenderer pop-ups (desktop and YouTube Music)
-// verified: 2026-09-14 against www.youtube.com, youtube.com/tv and music.youtube.com
+//           YouTube's ad-blocker decoy, a data: URL JSON with the ad keys set
+//           to true (see isAdData)
+// verified: 2026-12-01 against www.youtube.com; 2026-09-14 youtube.com/tv and music.youtube.com
 // on-fail:  no-op; the page keeps its own behaviour
 (function () {
     'use strict';
@@ -56,10 +58,26 @@
         }
         return false;
     }
+    // YouTube probes for this script with a decoy: it reads back a tiny object
+    // such as {"adPlacements": true, "playerAds": true} and looks whether the
+    // keys survived. A stripped decoy marks the session, and the server then
+    // stops sending media about a minute into each video (issues #29, #31,
+    // #34). Real ad data is always an array or an object, never a bare
+    // true/number/string, so only that is removed and a decoy stays whole.
+    // The two adBreak*Params are strings, so those go only from an object that
+    // is plainly a player response.
+    function isAdData(value) {
+        return value !== null && typeof value === 'object';
+    }
+    function isPlayerResponse(obj) {
+        return isAdData(obj.playabilityStatus) || isAdData(obj.streamingData) || isAdData(obj.videoDetails);
+    }
     function stripPlayer(obj) {
         var touched = false;
+        var real = isPlayerResponse(obj);
         for (var i = 0; i < PLAYER_KEYS.length; i++) {
-            if (obj[PLAYER_KEYS[i]] !== undefined) {
+            var value = obj[PLAYER_KEYS[i]];
+            if (isAdData(value) || (real && typeof value === 'string')) {
                 delete obj[PLAYER_KEYS[i]];
                 touched = true;
             }
@@ -178,11 +196,46 @@
         if (backdrop) {
             backdrop.remove();
         }
-        var video = document.querySelector('#movie_player video');
-        if (video && video.paused) {
-            video.play().catch(function () {});
-        }
+        resumePlayback();
         red.log('adblock: enforcement dialog dismissed');
+    }
+    // YouTube pauses the video a moment after it shows the dialog, so a single
+    // play() at dismissal comes too early and the video stays paused (issue
+    // #27). Keep it playing for a short while after the dialog is gone.
+    var RESUME_WINDOW_MS = 3000;
+    var resumeUntil = 0;
+    var resumeVideo = null;
+    function playNow() {
+        var p = document.getElementById('movie_player');
+        try {
+            if (p && typeof p.playVideo === 'function') {
+                p.playVideo();
+            } else if (resumeVideo) {
+                resumeVideo.play().catch(function () {});
+            }
+        } catch (e) { /* ignore */ }
+    }
+    function onPauseAfterDismiss() {
+        if (enabled && Date.now() < resumeUntil) {
+            playNow();
+        }
+    }
+    function resumePlayback() {
+        var video = document.querySelector('#movie_player video');
+        if (!video) {
+            return;
+        }
+        if (resumeVideo !== video) {
+            if (resumeVideo) {
+                resumeVideo.removeEventListener('pause', onPauseAfterDismiss);
+            }
+            resumeVideo = video;
+            video.addEventListener('pause', onPauseAfterDismiss);
+        }
+        resumeUntil = Date.now() + RESUME_WINDOW_MS;
+        if (video.paused) {
+            playNow();
+        }
     }
     var playerObserver = new MutationObserver(onAdState);
     function attachPlayer() {
@@ -199,20 +252,33 @@
     }
     // The popup container is where the enforcement dialog and the player land;
     // watching body children (not subtree) keeps this observer cheap.
+    // YouTube creates the popup container when it first needs it, often after
+    // DOMContentLoaded, so it is looked for again on every body change and
+    // navigation; unwatched, a dialog in it was hidden by the CSS but never
+    // dismissed, and the video it paused stayed paused (issue #27).
+    var popupObserver = new MutationObserver(dismissEnforcement);
+    var watchedPopups = null;
+    function attachPopups() {
+        var popups = document.querySelector('ytd-popup-container');
+        if (popups && popups !== watchedPopups) {
+            popupObserver.disconnect();
+            watchedPopups = popups;
+            popupObserver.observe(popups, { childList: true, subtree: true });
+        }
+    }
     var bodyObserver = new MutationObserver(function () {
         attachPlayer();
+        attachPopups();
         dismissEnforcement();
     });
     document.addEventListener('DOMContentLoaded', function () {
         attachPlayer();
+        attachPopups();
         bodyObserver.observe(document.body, { childList: true });
-        var popups = document.querySelector('ytd-popup-container');
-        if (popups) {
-            new MutationObserver(dismissEnforcement).observe(popups, { childList: true, subtree: true });
-        }
     });
     window.addEventListener('yt-navigate-finish', function () {
         attachPlayer();
+        attachPopups();
         dismissEnforcement();
     });
 })();

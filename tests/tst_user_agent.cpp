@@ -39,9 +39,13 @@ private Q_SLOTS:
         QCOMPARE(effectiveUserAgent(u"engine QtWebEngine/6.11.1"_s, QString(), AppMode::Music, u"10"_s),
                  effectiveUserAgent(u"engine QtWebEngine/6.11.1"_s, QString(), AppMode::Desktop, u"10"_s));
         // The Firefox identity is a per-host header, never the profile UA.
-        QVERIFY(red::web::signInUserAgent(SignInUserAgent::Firefox, QString()).contains(u"Firefox/"_s));
-        QVERIFY(red::web::signInUserAgent(SignInUserAgent::Chrome, QString()).isEmpty());
-        QVERIFY(red::web::signInUserAgent(SignInUserAgent::Firefox, u"custom"_s).isEmpty());
+        const QString engine = u"engine QtWebEngine/6.11.1 Chrome/140.0.0.0"_s;
+        QVERIFY(red::web::signInUserAgent(SignInUserAgent::Firefox, QString(), engine).contains(u"Firefox/"_s));
+        // "Same as the app (Chrome)": Google's sign-in turns the QtWebEngine token away.
+        QCOMPARE(red::web::signInUserAgent(SignInUserAgent::Chrome, QString(), engine),
+                 u"engine Chrome/140.0.0.0"_s);
+        QVERIFY(red::web::signInUserAgent(SignInUserAgent::Firefox, u"custom"_s, engine).isEmpty());
+        QVERIFY(red::web::signInUserAgent(SignInUserAgent::Chrome, u"custom"_s, engine).isEmpty());
         QVERIFY(red::web::isGoogleSignInHost(u"accounts.google.com"_s));
         QVERIFY(red::web::isGoogleSignInHost(u"accounts.youtube.com"_s));
         QVERIFY(!red::web::isGoogleSignInHost(u"www.youtube.com"_s));
@@ -50,11 +54,14 @@ private Q_SLOTS:
         QCOMPARE(red::web::tvGenericUserAgent(u"10.0.0"_s), u"Red/10.0.0"_s);
     }
 
-    void emptyOverrideFallsBackToSanitizedDefault()
+    // YouTube gets the engine's own user agent, token and all: one that does
+    // not match the engine fails YouTube's attestation about every other
+    // session and the video stops a minute in (issues #29, #31, #34).
+    void emptyOverrideFallsBackToTheEngineDefault()
     {
-        QCOMPARE(effectiveUserAgent(u"engine QtWebEngine/6.11.1"_s, u"   "_s, red::core::AppMode::Desktop,
-                                    u"10"_s),
-                 u"engine"_s);
+        QCOMPARE(effectiveUserAgent(u"engine  QtWebEngine/6.11.1 Chrome/140.0.0.0"_s, u"   "_s,
+                                    red::core::AppMode::Desktop, u"10"_s),
+                 u"engine QtWebEngine/6.11.1 Chrome/140.0.0.0"_s);
     }
 };
 

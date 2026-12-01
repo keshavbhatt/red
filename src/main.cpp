@@ -1,6 +1,7 @@
 #include "app/application.h"
 #include "app/single_instance.h"
 #include "app/version.h"
+#include "core/chromium_flags.h"
 #include "core/graphics_fallback.h"
 #include "core/log_sink.h"
 #include "core/settings/settings.h"
@@ -12,6 +13,7 @@
 #include <QApplication>
 #include <QByteArray>
 #include <QCoreApplication>
+#include <QFile>
 #include <QGuiApplication>
 #include <QMenu>
 #include <QProcess>
@@ -216,10 +218,29 @@ int main(int argc, char* argv[])
     const bool retried = qEnvironmentVariableIsSet("RED_XCB_RETRY");
     if (!retried && QGuiApplication::platformName() == QLatin1StringView("wayland")) {
         QTimer::singleShot(3000, &window, [&app] {
-            if (red::core::shouldRetryUnderXcb(QLatin1StringView("wayland"), false,
-                                               g_graphicsFailed.load() || g_gpuBlackScreen.load())) {
+            const bool x11 = red::core::x11DisplayReachable(
+                qEnvironmentVariable("DISPLAY"), [](const QString& path) { return QFile::exists(path); });
+            const bool software = red::core::useSoftwareGpu(app.settings().hardwareAcceleration(),
+                                                            app.settings().gpuAutoDisabled());
+            switch (red::core::graphicsRecovery(QLatin1StringView("wayland"), false,
+                                                g_graphicsFailed.load() || g_gpuBlackScreen.load(), x11,
+                                                software)) {
+            case red::core::GraphicsRecovery::RetryUnderXcb:
                 qputenv("QT_QPA_PLATFORM", "xcb");
                 relaunch(app, "RED_XCB_RETRY");
+                break;
+            case red::core::GraphicsRecovery::SoftwareRendering:
+                // No X server to fall back to (a sandbox without the X11 socket):
+                // XCB would abort at startup, so give up the GPU instead.
+                qWarning("graphics failed on Wayland and no X server is reachable; "
+                         "switching to software rendering and relaunching");
+                app.settings().setGpuAutoDisabled(true);
+                app.settings().setGpuFallbackNotice(true);
+                app.settings().sync();
+                relaunch(app, "RED_XCB_RETRY");
+                break;
+            case red::core::GraphicsRecovery::None:
+                break;
             }
         });
     }

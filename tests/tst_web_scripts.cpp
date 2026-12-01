@@ -37,6 +37,58 @@ private Q_SLOTS:
         }
     }
 
+    // hooks.js + adblock.js in a bare engine: real ad data is stripped from a
+    // player response, YouTube's ad-blocker decoy (the ad keys set to true)
+    // comes back whole (issues #29, #31, #34).
+    void adblockStripsAdsButNotTheDecoy()
+    {
+        QJSEngine engine;
+        const QString harness = uR"JS(
+            var window = this;
+            var logged = [];
+            window.__red = {
+                config: { adblock: true },
+                onConfig: function () {}, onBridge: function () {},
+                report: function (name, e) { logged.push('report ' + name + ': ' + e); },
+                log: function (m) { logged.push(String(m)); },
+                style: function () {}, unstyle: function () {},
+                isTv: function () { return false; }, isMusic: function () { return false; }
+            };
+            var document = { addEventListener: function () {}, querySelector: function () { return null; },
+                             getElementById: function () { return null; } };
+            window.addEventListener = function () {};
+            function MutationObserver() {}
+            MutationObserver.prototype.observe = function () {};
+            MutationObserver.prototype.disconnect = function () {};
+        )JS"_s;
+        QJSValue result = engine.evaluate(harness, u"harness"_s);
+        QVERIFY2(!result.isError(), qPrintable(result.toString()));
+        for (const QString& resource : {u":/scripts/hooks.js"_s, u":/scripts/adblock.js"_s}) {
+            result = engine.evaluate(ScriptBundle::readResource(resource), resource);
+            QVERIFY2(!result.isError(), qPrintable(resource + u": "_s + result.toString()));
+        }
+        auto roundTrip = [&engine](const QString& json) {
+            QJSValue parse = engine.evaluate(u"(function (t) { return JSON.stringify(JSON.parse(t)); })"_s);
+            return parse.call({QJSValue(json)}).toString();
+        };
+
+        const QString decoy =
+            uR"({"adPlacements":true,"playerAds":true,"playerResponse":{"adPlacements":true,"playerAds":true,"playerConfig":{}},"playerConfig":{}})"_s;
+        QCOMPARE(roundTrip(decoy), decoy);
+
+        const QString real =
+            uR"({"playabilityStatus":{"status":"OK"},"streamingData":{"formats":[]},"adPlacements":[{"x":1}],"adSlots":[{}],"playerAds":[{}],"adBreakHeartbeatParams":"Q0FB","videoDetails":{"videoId":"abc"}})"_s;
+        QCOMPARE(roundTrip(real),
+                 uR"({"playabilityStatus":{"status":"OK"},"streamingData":{"formats":[]},"videoDetails":{"videoId":"abc"}})"_s);
+
+        // Nested, as /youtubei/v1/next and the watch page carry it.
+        QCOMPARE(roundTrip(uR"({"playerResponse":{"videoDetails":{},"adPlacements":[{}],"adBreakParams":"x"}})"_s),
+                 uR"({"playerResponse":{"videoDetails":{}}})"_s);
+        // A string on something that is not a player response is left alone.
+        QCOMPARE(roundTrip(uR"({"adPlacements":[],"adBreakHeartbeatParams":"x"})"_s),
+                 uR"({"adBreakHeartbeatParams":"x"})"_s);
+    }
+
     void headerBlocksArePresent()
     {
         for (const QString& resource : ScriptBundle::bootstrapResources(AppMode::Tv)) {

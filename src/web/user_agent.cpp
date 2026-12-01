@@ -46,12 +46,12 @@ bool isGoogleSignInHost(const QString& host)
     return false;
 }
 
-QString signInUserAgent(core::SignInUserAgent choice, const QString& userOverride)
+QString signInUserAgent(core::SignInUserAgent choice, const QString& userOverride, const QString& engineDefault)
 {
-    if (choice != core::SignInUserAgent::Firefox || !userOverride.trimmed().isEmpty()) {
+    if (!userOverride.trimmed().isEmpty()) {
         return {};
     }
-    return firefoxUserAgent();
+    return choice == core::SignInUserAgent::Firefox ? firefoxUserAgent() : sanitizeUserAgent(engineDefault);
 }
 
 QString effectiveUserAgent(const QString& engineDefault, const QString& userOverride, core::AppMode mode,
@@ -64,7 +64,7 @@ QString effectiveUserAgent(const QString& engineDefault, const QString& userOver
     if (mode == core::AppMode::Tv) {
         return tvNavigatorUserAgent(appVersion);
     }
-    return sanitizeUserAgent(engineDefault);
+    return engineDefault.simplified();
 }
 
 } // namespace red::web

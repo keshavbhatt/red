@@ -77,6 +77,12 @@
         var nativeJson = Response.prototype.json;
         Response.prototype.json = function () {
             var url = this.url || '';
+            // Nothing of YouTube's API arrives from a data: or blob: URL; what
+            // does is the page testing whether responses are being rewritten
+            // (the ad-blocker decoy, adblock.js). Hand those back untouched.
+            if (url.lastIndexOf('data:', 0) === 0 || url.lastIndexOf('blob:', 0) === 0) {
+                return nativeJson.call(this);
+            }
             return nativeJson.call(this).then(function (obj) { return runJson(obj, url); });
         };
     }

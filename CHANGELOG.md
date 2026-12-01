@@ -3,6 +3,26 @@
 All notable changes to Red. The format follows [Keep a Changelog](https://keepachangelog.com/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.4.1] - unreleased
+
+### Fixed
+- **Videos stopping after about a minute**: playback could stop around the one minute mark with
+  "Something went wrong", on about every other video. Red now identifies its browser engine to
+  YouTube exactly as it is, and videos play through (#29, #31, #34).
+- **Video stays paused after YouTube's ad blocker notice**: when YouTube shows its "ad blockers
+  are not allowed" dialog, Red closes it and the video now carries on playing instead of
+  waiting for you to press Play (#27).
+- **Red closing right after it opens on Wayland**: with graphics drivers that cannot draw the
+  page on Wayland (seen with NVIDIA in the Flatpak), Red restarted itself on X11 even when no
+  X11 display was available, and so never came back. It now falls back to software rendering
+  in that case and tells you so (#24, #33).
+- **TV mode error message**: a video that fails to start in TV mode no longer claims it needs
+  DRM; the message now says it could not be played and suggests YouTube mode (#35).
+
+### Changed
+- **Ad blocking is harder to detect**: Red no longer rewrites the test response YouTube uses to
+  check for an ad blocker.
+
 ## [10.4.0] - 2026-11-04
 
 ### Added

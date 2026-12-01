@@ -44,7 +44,7 @@ scratch with a brand theme matching YouTube, whatsie coding practices, packaging
 | D9 | Hide Shorts (feed + guide) | none | KEEP | done — `hide-shorts.js` + response filter |
 | D10 | Theater mode forced | yes | DROP | YouTube remembers the user's choice itself |
 | D11 | Custom scrollbars, no text selection | yes | DROP | fights the page |
-| D12 | Google sign-in works (sanitized Chrome UA; optional Firefox UA fallback setting) | Firefox UA | KEEP | done — `web::user_agent` |
+| D12 | Google sign-in works (Firefox UA on the sign-in hosts by default, or the token-free Chrome UA; YouTube itself gets the engine's own UA) | Firefox UA | KEEP | done — `web::user_agent` |
 | D13 | Custom error page with retry | yes | KEEP | done — `web::error_page` (from whatsie) |
 | D14 | Return YouTube Dislike counts (setting, default on) | none | KEEP | done — `services::DislikesClient`, `dislikes.js` |
 | D15 | DeArrow titles/thumbnails | none | LATER | CSP img-src on desktop |
@@ -61,7 +61,7 @@ scratch with a brand theme matching YouTube, whatsie coding practices, packaging
 | T5 | Gamepad → key events (Standard Gamepad map, repeat, stick); A held like a remote's OK, so a hold opens Leanback's video menu (#25) | yes | KEEP | done — `tv/gamepad.js` |
 | T6 | `window.h5vcc` shim (deep link, resolution override/unlock 4K) | yes | KEEP | done — `tv/h5vcc.js` |
 | T7 | Identification rewrite (environment/ytcfg/tectonicConfig/`context.client` → DESKTOP Chrome "Red") | yes | KEEP | done — `tv/identification.js` |
-| T8 | Fix exit / reload / playback-cap / sign-in / DRM notice signals via `resolveCommand` hook | yes | KEEP | done — `tv/leanback-fixes.js` |
+| T8 | Fix exit / reload / playback-cap / sign-in / player error signals via `resolveCommand` hook | yes | KEEP | done — `tv/leanback-fixes.js` |
 | T9 | Feed ads + video ads + shorts ads stripped from InnerTube responses (shared with desktop) | yes | KEEP | done — `adblock.js` |
 | T10 | SponsorBlock in TV mode (segments from C++, native Leanback toast) | yes | KEEP | done — `sponsorblock.js` |
 | T11 | Hide Shorts, guide tabs filter, low-memory mode, super-resolution removal | yes | KEEP (hide shorts, low-memory) / LATER (others) | hide shorts done; open notes: `/tv` is iframed in rare cases, so a preload may need to run in subframes (Red keeps `runsOnSubFrames` off until that is observed); a "Red" entry inside Leanback's own Settings page is LATER |

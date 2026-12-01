@@ -38,4 +38,40 @@ bool shouldRetryUnderXcb(QLatin1StringView platformName, bool alreadyRetried, bo
     return failureSeen && !alreadyRetried && platformName == QLatin1StringView("wayland");
 }
 
+bool x11DisplayReachable(const QString& display, const std::function<bool(const QString&)>& socketExists)
+{
+    const QString name = display.trimmed();
+    if (name.isEmpty()) {
+        return false;
+    }
+    const qsizetype colon = name.lastIndexOf(u':');
+    if (colon < 0) {
+        return false;
+    }
+    const QString host = name.left(colon);
+    if (!host.isEmpty() && host != QLatin1StringView("unix")) {
+        return true; // a remote server: only connecting would tell
+    }
+    // ":0.0" is display 0, screen 0.
+    const QString number = name.mid(colon + 1).section(u'.', 0, 0);
+    bool ok = false;
+    const int n = number.toInt(&ok);
+    if (!ok || n < 0) {
+        return false;
+    }
+    return socketExists && socketExists(QStringLiteral("/tmp/.X11-unix/X%1").arg(n));
+}
+
+GraphicsRecovery graphicsRecovery(QLatin1StringView platformName, bool alreadyRetried, bool failureSeen,
+                                  bool x11Reachable, bool softwareAlready)
+{
+    if (!shouldRetryUnderXcb(platformName, alreadyRetried, failureSeen)) {
+        return GraphicsRecovery::None;
+    }
+    if (x11Reachable) {
+        return GraphicsRecovery::RetryUnderXcb;
+    }
+    return softwareAlready ? GraphicsRecovery::None : GraphicsRecovery::SoftwareRendering;
+}
+
 } // namespace red::core

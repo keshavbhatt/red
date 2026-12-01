@@ -1,7 +1,7 @@
 // name:     tv/leanback-fixes
 // purpose:  the Leanback command hook and the tweaks that keep TV mode usable
 //           (FEATURES T8, T15): EXIT_APP/RELOAD_PAGE go to C++,
-//           the playback-cap and DRM error pop-ups are handled, mouse support
+//           the playback-cap and player error pop-ups are handled, mouse support
 //           (enableTouchSupport) and voice search are switched on, direct
 //           sign-in off, low-memory mode per setting, and a native toast API
 //           for other scripts (SponsorBlock).
@@ -153,8 +153,15 @@
             return false; // "sign in to keep watching" nag
         }
         if (popup && popup.uniqueId === 'unknown-player-error') {
-            red.onBridge(function (b) { b.tvSignal('drm-error', ''); });
-            red.tv.toast('This video needs DRM, which Red does not support', 'Red');
+            // Leanback's catch-all for a player that failed to start. DRM is one
+            // cause among several (a user agent override that makes Leanback
+            // expect Widevine is another, issue #35), so the message does not
+            // name one, and the pop-up's own content goes to the log.
+            var detail = '';
+            try { detail = JSON.stringify(popup.popup || {}).substring(0, 400); } catch (e) { /* ignore */ }
+            red.log('tv: player error pop-up: ' + detail);
+            red.onBridge(function (b) { b.tvSignal('player-error', ''); });
+            red.tv.toast('This video could not be played in TV mode', 'Try it in YouTube mode (Ctrl+T)');
             return false;
         }
         return undefined;

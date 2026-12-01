@@ -190,6 +190,16 @@ this account" instead of the rejection, on a fresh profile and on the owner's):
 3. A rejection sticks to the session (every later entry lands on `/v3/signin/rejected`); the view
    clears Google's cookies and re-enters the flow once (`WebView::recoverFromSignInRejection`).
 
+**Revised 2026-12-01.** YouTube now gets the engine's user agent unchanged, `QtWebEngine/` token
+included (issues #29, #31, #34). YouTube attests the browser before serving a video (BotGuard,
+`/api/jnn/v1/GenerateIT`); with a user agent that does not match the engine behind it, about
+every other session gets a failing token and the server stops sending media 60 seconds into the
+video. Measured on Qt 6.11.2 with default settings, signed out: token removed 5 of 12 sessions
+capped, token kept 0 of 12; a Chrome 154 user agent 3 of 8 capped, a Firefox one 8 of 8. Other
+clients found the same (PipePipe #3007, FreeTube #10090). Sign-in is unaffected: the Firefox
+identity stays a per-request header on Google's sign-in hosts, and the "Same as the app (Chrome)"
+choice now sends the token-free Chrome user agent on those hosts only. Rule: never dress the
+YouTube user agent up as a browser the engine is not.
 
 ## ADR-009 — YouTube's theme is set through the PREF cookie, not the DOM (2026-09-06)
 

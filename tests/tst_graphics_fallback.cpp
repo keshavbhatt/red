@@ -58,6 +58,50 @@ private Q_SLOTS:
         QCOMPARE(shouldRetryUnderXcb("wayland"_L1, false, false), false); // no failure seen
         QCOMPARE(shouldRetryUnderXcb("xcb"_L1, false, true), false);      // not Wayland
     }
+
+    void x11Reachability_data()
+    {
+        QTest::addColumn<QString>("display");
+        QTest::addColumn<bool>("socketPresent");
+        QTest::addColumn<bool>("reachable");
+        QTest::newRow("unset, as in a Flatpak without the X11 socket") << QString() << true << false;
+        QTest::newRow("local with socket") << u":0"_s << true << true;
+        QTest::newRow("local with screen") << u":1.0"_s << true << true;
+        QTest::newRow("unix prefix") << u"unix:0"_s << true << true;
+        QTest::newRow("local, socket missing") << u":0"_s << false << false;
+        QTest::newRow("remote host") << u"example.org:10.0"_s << false << true;
+        QTest::newRow("garbage") << u"wayland-0"_s << true << false;
+        QTest::newRow("no number") << u":"_s << true << false;
+    }
+
+    void x11Reachability()
+    {
+        QFETCH(QString, display);
+        QFETCH(bool, socketPresent);
+        QFETCH(bool, reachable);
+        QString asked;
+        const bool got = x11DisplayReachable(display, [&](const QString& path) {
+            asked = path;
+            return socketPresent;
+        });
+        QCOMPARE(got, reachable);
+        if (display == u":1.0"_s) {
+            QCOMPARE(asked, u"/tmp/.X11-unix/X1"_s);
+        }
+    }
+
+    void recoveryPrefersXWaylandThenSoftware()
+    {
+        using R = GraphicsRecovery;
+        QCOMPARE(graphicsRecovery("wayland"_L1, false, true, true, false), R::RetryUnderXcb);
+        // No X server: XCB would abort at startup (issues #24, #33).
+        QCOMPARE(graphicsRecovery("wayland"_L1, false, true, false, false), R::SoftwareRendering);
+        // GPU already off and still failing: nothing left to try, no relaunch loop.
+        QCOMPARE(graphicsRecovery("wayland"_L1, false, true, false, true), R::None);
+        QCOMPARE(graphicsRecovery("wayland"_L1, true, true, false, false), R::None);
+        QCOMPARE(graphicsRecovery("wayland"_L1, false, false, true, false), R::None);
+        QCOMPARE(graphicsRecovery("xcb"_L1, false, true, true, false), R::None);
+    }
 };
 
 QTEST_MAIN(TestGraphicsFallback)
