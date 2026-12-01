@@ -9,11 +9,17 @@ using namespace Qt::StringLiterals;
 
 namespace red::app {
 
-bool loadTranslation(QTranslator& translator, core::InterfaceLanguage preference,
-                     const QStringList& systemLanguages)
+bool initializeLocalization(QTranslator& translator, core::InterfaceLanguage preference,
+                            const QStringList& systemLanguages)
 {
     const QLocale brazilianPortuguese(QLocale::Portuguese, QLocale::Brazil);
-    if (preference == core::InterfaceLanguage::System) {
+    if (preference == core::InterfaceLanguage::English) {
+        QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+        return false;
+    }
+    if (preference == core::InterfaceLanguage::PortugueseBrazil) {
+        QLocale::setDefault(brazilianPortuguese);
+    } else {
         for (const QString& language : systemLanguages) {
             const QLocale locale(language);
             if (locale.language() == QLocale::English) {

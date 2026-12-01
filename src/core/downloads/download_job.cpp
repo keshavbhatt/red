@@ -73,10 +73,11 @@ QString DownloadJob::statusLine() const
             line = QCoreApplication::translate("DownloadJob", "Starting…");
         }
         if (bytesPerSecond > 0) {
-            line += u" · %1/s"_s.arg(formatBytes(static_cast<qint64>(bytesPerSecond)));
+            line += QCoreApplication::translate("DownloadJob", " · %1/s")
+                        .arg(formatBytes(static_cast<qint64>(bytesPerSecond)));
         }
         if (etaSeconds > 0) {
-            line += u" · %1"_s.arg(formatDuration(etaSeconds));
+            line += QCoreApplication::translate("DownloadJob", " · %1 left").arg(formatDuration(etaSeconds));
         }
         if (itemCount > 1) {
             line += u" · "_s + QCoreApplication::translate("DownloadJob", "%1 of %2", "playlist items")

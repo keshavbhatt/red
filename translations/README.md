@@ -8,3 +8,7 @@
 To extract new or changed entries after a source edit, run `cmake --build build-i18n-pt-br --config Release --target update_translations`. The build directory is the one used when configuring CMake with Qt 6 LinguistTools.
 
 The catalog covers Red's native interface and the local Qt Widgets code in KtechpitApps. The injected web overlays still have English strings for TV controls and DRM notices, SponsorBlock toasts and markers, and the dislike button's accessibility label. The app descriptions from the KtechpitApps feed, the changelog shown in **What's new**, and the exported bug-report template are also outside this catalog. See [LICENSING.md](../LICENSING.md) and [REUSE.toml](../REUSE.toml) for the proprietary source paths excluded from extraction.
+
+## Known limitation in download history
+
+Red saves the translated error message with each download job. After a language change, download history and bug reports can still show an earlier error in the language used when it occurred. Storing an error code and its arguments with the job would let Red translate the message in the current language when displaying it.

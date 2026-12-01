@@ -6,7 +6,7 @@
     <message>
         <location filename="../src/core/downloads/engine_spec.cpp" line="207"/>
         <source>install the ffmpeg package with your package manager</source>
-        <translation>Instale o FFmpeg pelo gerenciador de pacotes do sistema</translation>
+        <translation>instale o FFmpeg pelo gerenciador de pacotes do sistema</translation>
     </message>
 </context>
 <context>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../src/core/downloads/ytdlp_output.cpp" line="181"/>
         <source>The media converter (ffmpeg) is missing. Install it, then check the download engine in Settings → Downloads.</source>
-        <translation>FFmpeg não encontrado. Instale-o e verifique o mecanismo de download em Configurações → Downloads.</translation>
+        <translation>O conversor de mídia (FFmpeg) não foi encontrado. Instale-o e verifique o mecanismo de download em Configurações → Downloads.</translation>
     </message>
     <message>
         <location filename="../src/core/downloads/ytdlp_output.cpp" line="186"/>
@@ -141,23 +141,33 @@
         <translation>Iniciando…</translation>
     </message>
     <message>
-        <location filename="../src/core/downloads/download_job.cpp" line="82"/>
+        <location filename="../src/core/downloads/download_job.cpp" line="76"/>
+        <source> · %1/s</source>
+        <translation> · %1/s</translation>
+    </message>
+    <message>
+        <location filename="../src/core/downloads/download_job.cpp" line="80"/>
+        <source> · %1 left</source>
+        <translation> · tempo restante: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/core/downloads/download_job.cpp" line="83"/>
         <source>%1 of %2</source>
         <comment>playlist items</comment>
         <translation>%1 de %2</translation>
     </message>
     <message>
-        <location filename="../src/core/downloads/download_job.cpp" line="88"/>
+        <location filename="../src/core/downloads/download_job.cpp" line="89"/>
         <source>Processing…</source>
         <translation>Processando…</translation>
     </message>
     <message>
-        <location filename="../src/core/downloads/download_job.cpp" line="91"/>
+        <location filename="../src/core/downloads/download_job.cpp" line="92"/>
         <source>Paused · %1 of %2</source>
         <translation>Pausado · %1 de %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/downloads/download_job.cpp" line="101"/>
+        <location filename="../src/core/downloads/download_job.cpp" line="102"/>
         <source>%n items</source>
         <translation>
             <numerusform>%n item</numerusform>
@@ -165,7 +175,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/core/downloads/download_job.cpp" line="107"/>
+        <location filename="../src/core/downloads/download_job.cpp" line="108"/>
         <source>Failed · %1</source>
         <translation>Falhou · %1</translation>
     </message>
@@ -553,7 +563,7 @@ Clique para ver detalhes</translation>
     <message>
         <location filename="../src/services/engine_manager.cpp" line="167"/>
         <source>The media converter (ffmpeg) is not installed. Red needs it to merge video and audio. Install it with: %1, then check again.</source>
-        <translation>O conversor de mídia (FFmpeg) não está instalado. O Red precisa dele para combinar vídeo e áudio. Instale-o com o comando: %1 e verifique novamente.</translation>
+        <translation>O conversor de mídia (FFmpeg) não está instalado. O Red precisa dele para combinar vídeo e áudio. Instalação: %1. Depois, verifique novamente.</translation>
     </message>
     <message>
         <location filename="../src/services/engine_manager.cpp" line="226"/>
@@ -1671,7 +1681,7 @@ Clique para ver detalhes</translation>
     <message>
         <location filename="../src/ui/engine_setup_dialog.cpp" line="137"/>
         <source>not installed — install the ffmpeg package: %1</source>
-        <translation>Não instalado — instale o pacote ffmpeg: %1</translation>
+        <translation>Não instalado: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/engine_setup_dialog.cpp" line="138"/>
@@ -2301,7 +2311,7 @@ Clique para ver detalhes</translation>
     <message>
         <location filename="../src/ui/settings_dialog.cpp" line="360"/>
         <source>H.264 — lowest CPU use</source>
-        <translation>H.264 — menor uso de CPU</translation>
+        <translation>H.264: menor uso de CPU</translation>
     </message>
     <message>
         <location filename="../src/ui/settings_dialog.cpp" line="361"/>
@@ -2311,7 +2321,7 @@ Clique para ver detalhes</translation>
     <message>
         <location filename="../src/ui/settings_dialog.cpp" line="362"/>
         <source>AV1 — best quality per bit</source>
-        <translation>AV1 — melhor qualidade por bit</translation>
+        <translation>AV1: melhor qualidade por bit</translation>
     </message>
     <message>
         <location filename="../src/ui/settings_dialog.cpp" line="366"/>
@@ -2942,7 +2952,7 @@ Clique para ver detalhes</translation>
     <message>
         <location filename="../src/ui/settings_dialog.cpp" line="868"/>
         <source>Not set up yet — the first download will fetch it.</source>
-        <translation>Ainda não configurado — será baixado quando você fizer o primeiro download.</translation>
+        <translation>Ainda não configurado: será baixado quando você fizer o primeiro download.</translation>
     </message>
     <message>
         <location filename="../src/ui/settings_dialog.cpp" line="871"/>

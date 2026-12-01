@@ -10,8 +10,8 @@ enum class InterfaceLanguage;
 
 namespace red::app {
 
-/// Loads the Red catalog for a supported UI language. English uses the source strings.
-[[nodiscard]] bool loadTranslation(QTranslator& translator, core::InterfaceLanguage preference,
-                                   const QStringList& systemLanguages);
+/// Applies an explicit formatting locale and loads the UI catalog, if one is needed.
+[[nodiscard]] bool initializeLocalization(QTranslator& translator, core::InterfaceLanguage preference,
+                                          const QStringList& systemLanguages);
 
 } // namespace red::app

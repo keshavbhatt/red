@@ -68,7 +68,7 @@ Application::Application(int& argc, char** argv)
     connect(m_instance.get(), &SingleInstance::commandReceived, this, &Application::dispatchCommand);
 
     m_settings = std::make_unique<core::Settings>();
-    if (loadTranslation(m_translator, m_settings->interfaceLanguage(), QLocale::system().uiLanguages())) {
+    if (initializeLocalization(m_translator, m_settings->interfaceLanguage(), QLocale::system().uiLanguages())) {
         installTranslator(&m_translator);
     }
     m_theme = std::make_unique<core::ThemeService>(*m_settings);
