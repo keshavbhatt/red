@@ -20,7 +20,7 @@ open it from inside the app at any time: the **More** menu at the bottom of the 
 
 ## Install and first start
 
-**Snap** (amd64 and arm64):
+**Snap** (amd64):
 
 ```sh
 sudo snap install red-app

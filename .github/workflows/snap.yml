@@ -1,5 +1,6 @@
-# Builds the snap on GitHub's CI for amd64 and arm64 (never on a developer machine) and
-# publishes it (DOCS/DECISIONS.md ADR-021):
+# Builds the snap on GitHub's CI for amd64 (never on a developer machine) and publishes it
+# (DOCS/DECISIONS.md ADR-021). arm64 is off until the KDE Qt 6 SDK snap is published for it;
+# to bring it back, add it to the matrix here and to platforms in snap/snapcraft.yaml.
 #   push to master       -> edge      (version 10.3.1+git<hash>)
 #   version tag v10.3.1  -> stable    (version 10.3.1; the tag must match project(VERSION))
 # Edge is where a build is checked before it is tagged.
@@ -33,8 +34,6 @@ jobs:
         include:
           - arch: amd64
             runner: ubuntu-24.04
-          - arch: arm64
-            runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5
