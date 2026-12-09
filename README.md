@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://snapcraft.io/red-app"><img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" alt="Get it from the Snap Store" height="56"></a>
-  &nbsp;
-  <a href="https://flathub.org/apps/com.ktechpit.red"><img src="https://flathub.org/api/badge?locale=en" alt="Get it on Flathub" height="56"></a>
+  <a href="https://snapcraft.io/red-app"><img src="screenshots/badges/snap-store.png" alt="Get it from the Snap Store" height="56"></a>
+  <a href="https://flathub.org/apps/com.ktechpit.red"><img src="screenshots/badges/flathub.png" alt="Get it on Flathub" height="56"></a>
+  <a href="https://github.com/keshavbhatt/red/releases/latest"><img src="screenshots/badges/appimage.png" alt="Download as an AppImage" height="56"></a>
 </p>
 
 <p align="center">
