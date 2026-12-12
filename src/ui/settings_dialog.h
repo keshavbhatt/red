@@ -97,6 +97,7 @@ private:
     QLabel* m_storageStatus = nullptr;
     QLabel* m_supportStatus = nullptr;
     QComboBox* m_startMode = nullptr;
+    QComboBox* m_languageChoice = nullptr;
     QComboBox* m_startPage = nullptr;
     QComboBox* m_closeAction = nullptr;
     QCheckBox* m_trayEnabled = nullptr;

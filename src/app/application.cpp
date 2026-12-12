@@ -1,5 +1,6 @@
 #include "app/application.h"
 
+#include "app/localization.h"
 #include "app/logging.h"
 #include "app/single_instance.h"
 #include "app/version.h"
@@ -15,6 +16,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QIcon>
+#include <QLocale>
 #include <QStandardPaths>
 #include <QTextStream>
 
@@ -66,6 +68,9 @@ Application::Application(int& argc, char** argv)
     connect(m_instance.get(), &SingleInstance::commandReceived, this, &Application::dispatchCommand);
 
     m_settings = std::make_unique<core::Settings>();
+    if (initializeLocalization(m_translator, m_settings->interfaceLanguage(), QLocale::system().uiLanguages())) {
+        installTranslator(&m_translator);
+    }
     m_theme = std::make_unique<core::ThemeService>(*m_settings);
     applyChromiumFlags();
     honourClearSessionMarker();

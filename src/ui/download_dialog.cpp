@@ -844,7 +844,7 @@ void DownloadDialog::populateFormats()
         item->setCheckState(0, Qt::Unchecked);
         item->setData(0, kFormatIdRole, f.id);
         item->setData(0, kFormatKindRole, kind);
-        item->setToolTip(0, u"format id %1 · %2"_s.arg(f.id, f.protocol));
+        item->setToolTip(0, tr("format id %1 · %2").arg(f.id, f.protocol));
     }
     for (QTreeWidgetItem* g : {videoGroup, audioGroup, combinedGroup}) {
         if (g->childCount() == 0) {

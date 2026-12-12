@@ -2,6 +2,7 @@
 
 #include "core/downloads/download_options.h"
 
+#include <QCoreApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRegularExpression>
@@ -31,33 +32,33 @@ qint64 int64Of(const QJsonObject& o, QLatin1StringView key)
 QString PostprocessEvent::label() const
 {
     if (postprocessor == u"Merger"_s) {
-        return u"Merging streams"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Merging streams");
     }
     if (postprocessor == u"EmbedThumbnail"_s) {
-        return u"Embedding thumbnail"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Embedding thumbnail");
     }
     if (postprocessor == u"Metadata"_s) {
-        return u"Writing metadata"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Writing metadata");
     }
     if (postprocessor == u"ExtractAudio"_s) {
-        return u"Converting audio"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Converting audio");
     }
     if (postprocessor == u"VideoRemuxer"_s || postprocessor == u"VideoConvertor"_s) {
-        return u"Remuxing"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Remuxing");
     }
     if (postprocessor == u"EmbedSubtitle"_s) {
-        return u"Embedding subtitles"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Embedding subtitles");
     }
     if (postprocessor == u"SponsorBlock"_s || postprocessor == u"ModifyChapters"_s) {
-        return u"Removing sponsor segments"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Removing sponsor segments");
     }
     if (postprocessor == u"MoveFiles"_s) {
-        return u"Finishing"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Finishing");
     }
     if (postprocessor.startsWith(u"Fixup"_s)) {
-        return u"Fixing container"_s;
+        return QCoreApplication::translate("DownloadPostprocess", "Fixing container");
     }
-    return u"Processing"_s;
+    return QCoreApplication::translate("DownloadPostprocess", "Processing");
 }
 
 std::optional<OutputEvent> parseOutputLine(const QString& rawLine)
@@ -141,43 +142,59 @@ QString friendlyError(const QString& stderrTail, int exitCode)
     const QString probe = lastError.isEmpty() ? text : lastError;
     if (probe.contains(u"Sign in to confirm"_s, Qt::CaseInsensitive) ||
         probe.contains(u"not a bot"_s, Qt::CaseInsensitive)) {
-        return u"YouTube asked for a sign-in. Sign in to YouTube in Red and try again."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "YouTube asked for a sign-in. Sign in to YouTube in Red and try again.");
     }
     if (probe.contains(u"Private video"_s, Qt::CaseInsensitive)) {
-        return u"This video is private."_s;
+        return QCoreApplication::translate("DownloadError", "This video is private.");
     }
     if (probe.contains(u"age"_s, Qt::CaseInsensitive) && probe.contains(u"confirm"_s, Qt::CaseInsensitive)) {
-        return u"Age-restricted video: sign in to YouTube in Red and try again."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "Age-restricted video: sign in to YouTube in Red and try again.");
     }
     if (probe.contains(u"members-only"_s, Qt::CaseInsensitive) || probe.contains(u"Join this channel"_s)) {
-        return u"Members-only content: sign in with a membership and try again."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "Members-only content: sign in with a membership and try again.");
     }
     if (probe.contains(u"Video unavailable"_s, Qt::CaseInsensitive)) {
-        return u"This video is unavailable."_s;
+        return QCoreApplication::translate("DownloadError", "This video is unavailable.");
     }
     if (probe.contains(u"playlist type is unviewable"_s, Qt::CaseInsensitive)) {
-        return u"This is a YouTube mix, generated per viewer; only its videos can be downloaded one by one."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "This is a YouTube mix, generated per viewer; only its videos can be downloaded one by one.");
     }
     if (probe.contains(u"playlist does not exist"_s, Qt::CaseInsensitive) ||
         (probe.contains(u"[youtube:tab]"_s) && probe.contains(u"HTTP Error 400"_s))) {
-        return u"This playlist does not exist or is private."_s;
+        return QCoreApplication::translate("DownloadError", "This playlist does not exist or is private.");
     }
     if (probe.contains(u"HTTP Error 403"_s) || probe.contains(u"HTTP Error 429"_s)) {
-        return u"YouTube refused the request (rate limited). Try again in a few minutes."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "YouTube refused the request (rate limited). Try again in a few minutes.");
     }
     if (probe.contains(u"ffmpeg"_s, Qt::CaseInsensitive) &&
         probe.contains(u"not found"_s, Qt::CaseInsensitive)) {
-        return u"The media converter (ffmpeg) is missing. Install it, then check the download engine in Settings → Downloads."_s;
+        return QCoreApplication::translate(
+            "DownloadError", "The media converter (ffmpeg) is missing. Install it, then check the download "
+                             "engine in Settings → Downloads.");
     }
     if (probe.contains(u"Requested format is not available"_s)) {
-        return u"The chosen quality is not available for this video."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "The chosen quality is not available for this video.");
     }
     if (probe.contains(u"No space left"_s)) {
-        return u"No space left on the download drive."_s;
+        return QCoreApplication::translate("DownloadError", "No space left on the download drive.");
     }
     if (probe.contains(u"Unable to download webpage"_s) || probe.contains(u"Network is unreachable"_s) ||
         probe.contains(u"Temporary failure in name resolution"_s)) {
-        return u"Network error. Check your connection and try again."_s;
+        return QCoreApplication::translate(
+            "DownloadError",
+            "Network error. Check your connection and try again.");
     }
     if (!lastError.isEmpty()) {
         // Drop yt-dlp's "[extractor] id: " prefix and the "(caused by …)" tail.
@@ -190,9 +207,11 @@ QString friendlyError(const QString& stderrTail, int exitCode)
         return cleaned.left(200);
     }
     if (exitCode != 0) {
-        return u"The download engine exited with code %1."_s.arg(exitCode);
+        return QCoreApplication::translate(
+            "DownloadError",
+            "The download engine exited with code %1.").arg(exitCode);
     }
-    return u"Download failed."_s;
+    return QCoreApplication::translate("DownloadError", "Download failed.");
 }
 
 } // namespace red::core

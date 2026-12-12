@@ -44,6 +44,7 @@ find_package(Qt6 ${RED_QT_MIN_VERSION} REQUIRED COMPONENTS
     Network
     Sql
     Concurrent
+    LinguistTools
     Svg
 )
 qt_standard_project_setup()
