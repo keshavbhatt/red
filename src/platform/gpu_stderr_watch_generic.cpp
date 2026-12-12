@@ -14,6 +14,8 @@ bool GpuStderrWatch::install()
     return false;
 }
 
-void GpuStderrWatch::onReadable() {}
+void GpuStderrWatch::restoreStderr() {}
+
+void GpuStderrWatch::readLoop() {}
 
 } // namespace red::platform

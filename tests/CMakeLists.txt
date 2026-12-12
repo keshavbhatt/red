@@ -69,6 +69,7 @@ set_tests_properties(tst_engine_manager PROPERTIES TIMEOUT 900)
 # platform
 if(LINUX)
     red_add_test(tst_freedesktop_notifier tst_freedesktop_notifier.cpp red_platform GUI)
+    red_add_test(tst_gpu_stderr_watch    tst_gpu_stderr_watch.cpp    red_platform)
 endif()
 # web
 red_add_test(tst_user_agent          tst_user_agent.cpp          red_web)

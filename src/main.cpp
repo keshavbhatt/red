@@ -97,13 +97,14 @@ int installGracefulTermination()
 }
 #endif
 
-void relaunch(red::app::Application& app, const char* envKey)
+void relaunch(red::app::Application& app, red::platform::GpuStderrWatch& gpuWatch, const char* envKey)
 {
     if (envKey != nullptr) {
         qputenv(envKey, "1");
     }
     const QStringList args = QCoreApplication::arguments().mid(1);
     app.singleInstance().release();
+    gpuWatch.restoreStderr();
     if (QProcess::startDetached(QCoreApplication::applicationFilePath(), args)) {
         QCoreApplication::quit();
     } else {
@@ -130,7 +131,7 @@ int main(int argc, char* argv[])
 
     auto* gpuWatch = new red::platform::GpuStderrWatch(&app);
     if (gpuWatch->install()) {
-        QObject::connect(gpuWatch, &red::platform::GpuStderrWatch::gpuContextLostStorm, &app, [&app] {
+        QObject::connect(gpuWatch, &red::platform::GpuStderrWatch::gpuContextLostStorm, &app, [&app, gpuWatch] {
             // The experimental GPU video decoder is the usual culprit (no
             // VA-API driver): back that out first and keep the rest of the
             // GPU; only a storm without it costs hardware acceleration.
@@ -144,7 +145,7 @@ int main(int argc, char* argv[])
                 app.settings().setGpuFallbackNotice(true);
             }
             app.settings().sync();
-            relaunch(app, nullptr);
+            relaunch(app, *gpuWatch, nullptr);
         });
     }
 
@@ -217,7 +218,7 @@ int main(int argc, char* argv[])
 
     const bool retried = qEnvironmentVariableIsSet("RED_XCB_RETRY");
     if (!retried && QGuiApplication::platformName() == QLatin1StringView("wayland")) {
-        QTimer::singleShot(3000, &window, [&app] {
+        QTimer::singleShot(3000, &window, [&app, gpuWatch] {
             const bool x11 = red::core::x11DisplayReachable(
                 qEnvironmentVariable("DISPLAY"), [](const QString& path) { return QFile::exists(path); });
             const bool software = red::core::useSoftwareGpu(app.settings().hardwareAcceleration(),
@@ -227,7 +228,7 @@ int main(int argc, char* argv[])
                                                 software)) {
             case red::core::GraphicsRecovery::RetryUnderXcb:
                 qputenv("QT_QPA_PLATFORM", "xcb");
-                relaunch(app, "RED_XCB_RETRY");
+                relaunch(app, *gpuWatch, "RED_XCB_RETRY");
                 break;
             case red::core::GraphicsRecovery::SoftwareRendering:
                 // No X server to fall back to (a sandbox without the X11 socket):
@@ -237,7 +238,7 @@ int main(int argc, char* argv[])
                 app.settings().setGpuAutoDisabled(true);
                 app.settings().setGpuFallbackNotice(true);
                 app.settings().sync();
-                relaunch(app, "RED_XCB_RETRY");
+                relaunch(app, *gpuWatch, "RED_XCB_RETRY");
                 break;
             case red::core::GraphicsRecovery::None:
                 break;
