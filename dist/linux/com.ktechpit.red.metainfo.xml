@@ -135,6 +135,15 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="10.4.2" date="2026-12-13" type="stable">
+      <description>
+        <p>Signing in with Google works again, and a start-up fix.</p>
+        <ul>
+          <li>Google no longer turns Red away with "This browser or app may not be secure" when you sign in</li>
+          <li>Red no longer stays without a window when the graphics driver reports many errors at start; it falls back to software rendering</li>
+        </ul>
+      </description>
+    </release>
     <release version="10.4.1" date="2026-12-01" type="stable">
       <description>
         <p>Videos play through again, and a Wayland start-up fix.</p>

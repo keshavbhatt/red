@@ -3,6 +3,15 @@
 All notable changes to Red. The format follows [Keep a Changelog](https://keepachangelog.com/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [10.4.2] - 2026-12-13
+
+### Fixed
+- **Signing in with Google works again**: Google turned Red away with "This browser or app may
+  not be secure" after you entered your email address. It now lets you sign in as before (#37).
+- **Red not opening when the graphics driver reports many errors**: a burst of graphics errors
+  at start could leave Red running without ever showing its window. Red now opens, and switches
+  to software rendering when the graphics driver keeps failing.
+
 ## [10.4.1] - 2026-12-01
 
 ### Fixed
