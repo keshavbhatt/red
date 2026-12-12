@@ -2,6 +2,8 @@
 
 #include <QRegularExpression>
 
+#include <algorithm>
+
 using namespace Qt::StringLiterals;
 
 namespace red::web {
@@ -14,9 +16,15 @@ QString sanitizeUserAgent(const QString& defaultUserAgent)
     return ua.simplified();
 }
 
-QString firefoxUserAgent()
+QString firefoxUserAgent(const QDate& today)
 {
-    return u"Mozilla/5.0 (X11; Linux x86_64; rv:141.0) Gecko/20100101 Firefox/141.0"_s;
+    // Google's sign-in page turns away an old Firefox. Version 162 was current in December 2026, and
+    // a new one comes every two weeks. Counting a little slower never names one that is not out yet.
+    constexpr int kKnown = 162;
+    constexpr int kDaysEach = 15;
+    const qint64 since = QDate(2026, 12, 12).daysTo(today);
+    const qint64 version = kKnown + std::max<qint64>(0, since / kDaysEach);
+    return u"Mozilla/5.0 (X11; Linux x86_64; rv:%1.0) Gecko/20100101 Firefox/%1.0"_s.arg(version);
 }
 
 QString tvNavigatorUserAgent(const QString& appVersion)

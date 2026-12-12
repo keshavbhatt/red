@@ -11,6 +11,13 @@ class TestUserAgent : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void theFirefoxNameStaysCurrent()
+    {
+        QVERIFY(red::web::firefoxUserAgent(QDate(2026, 12, 12)).endsWith(u"rv:162.0) Gecko/20100101 Firefox/162.0"_s));
+        QVERIFY(red::web::firefoxUserAgent(QDate(2020, 1, 1)).endsWith(u"Firefox/162.0"_s));
+        QVERIFY(red::web::firefoxUserAgent(QDate(2027, 12, 31)).endsWith(u"Firefox/187.0"_s));
+    }
+
     void stripsQtWebEngineToken()
     {
         const QString in = u"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "

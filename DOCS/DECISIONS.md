@@ -201,6 +201,11 @@ identity stays a per-request header on Google's sign-in hosts, and the "Same as 
 choice now sends the token-free Chrome user agent on those hosts only. Rule: never dress the
 YouTube user agent up as a browser the engine is not.
 
+**Revised 2026-12-12.** Google refused again, for a real account and after the address, while a
+made-up address still got "Couldn't find this account": that answer proves nothing. The Firefox
+name was 141 when 162 was current. It is now counted from the date (one version per 15 days from
+162 on 2026-12-12). The owner signed in with a real account in an app with the same code.
+
 ## ADR-009 — YouTube's theme is set through the PREF cookie, not the DOM (2026-09-06)
 
 **Context.** theme-control.js toggled `html[dark]`, which removed the attribute fine, but the

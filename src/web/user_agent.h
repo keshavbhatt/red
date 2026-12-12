@@ -2,6 +2,7 @@
 
 #include "core/settings/settings.h"
 
+#include <QDate>
 #include <QString>
 
 namespace red::web {
@@ -15,7 +16,7 @@ namespace red::web {
 /// A current Firefox UA, sent on Google's sign-in hosts only: Google rejects
 /// embedded Chrome ("This browser or app may not be secure") but accepts
 /// Firefox (SignInUserAgent::Firefox, the default).
-[[nodiscard]] QString firefoxUserAgent();
+[[nodiscard]] QString firefoxUserAgent(const QDate& today = QDate::currentDate());
 /// accounts.google.com, accounts.youtube.com and their subdomains.
 [[nodiscard]] bool isGoogleSignInHost(const QString& host);
 /// The User-Agent header for Google's sign-in hosts, empty for "no change"
