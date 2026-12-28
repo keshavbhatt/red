@@ -5,7 +5,7 @@
 #include <optional>
 #include <variant>
 
-// Parses the lines yt-dlp prints when driven by downloadArguments() (ADR-005).
+// Parses the lines yt-dlp prints when driven by downloadArguments().
 namespace red::core {
 
 struct ProgressEvent

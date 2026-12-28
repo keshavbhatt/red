@@ -14,7 +14,7 @@ class ThemeService;
 
 namespace red::ui {
 
-/// The first-use sheet that provisions the download engine (DESIGN.md §7):
+/// The first-use sheet that provisions the download engine:
 /// three rows (yt-dlp, JavaScript runtime, ffmpeg) with state glyphs, a
 /// progress bar and an error line with Retry. Modal to the window only while
 /// the user watches it; closing it does not stop the install.

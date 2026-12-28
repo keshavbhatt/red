@@ -32,7 +32,7 @@ include(Version)
 
 # ---------------------------------------------------------------------------
 # Qt version. Linux builds and runs on 6.11 — the version shipped by the
-# kde-qt6-core24-sdk snap and the Flathub KDE runtime (ADR-001).
+# kde-qt6-core24-sdk snap and the Flathub KDE runtime.
 # ---------------------------------------------------------------------------
 set(RED_QT_MIN_VERSION "6.11" CACHE STRING "Minimum required Qt6 version")
 find_package(Qt6 ${RED_QT_MIN_VERSION} REQUIRED COMPONENTS

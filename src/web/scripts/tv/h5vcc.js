@@ -1,5 +1,5 @@
 // name:     tv/h5vcc
-// purpose:  Cobalt's host API shim (FEATURES T6, LESSONS V1): Leanback
+// purpose:  Cobalt's host API shim: Leanback
 //           expects window.h5vcc for deep links, DIAL and the video container
 //           size (which caps the playback resolution).
 // depends:  Leanback reading window.h5vcc.{runtime,system,dial}

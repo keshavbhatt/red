@@ -951,7 +951,7 @@ void Settings::setHardwareAcceleration(HardwareAcceleration mode)
 {
     if (storeInt(keys::kHardwareAcceleration, static_cast<int>(kDefaultHardwareAcceleration),
                  static_cast<int>(mode))) {
-        // An explicit choice restarts the GPU trial (ADR-032 lineage).
+        // An explicit choice restarts the GPU trial.
         setGpuAutoDisabled(false);
         setGpuProbeStrikes(0);
         Q_EMIT hardwareAccelerationChanged(mode);

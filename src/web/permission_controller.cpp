@@ -27,7 +27,7 @@ PermissionController::Decision PermissionController::decide(PermissionType type)
     case PermissionType::MouseLock: // fullscreen player pointer lock
     case PermissionType::ClipboardReadWrite:
         return Decision::Grant;
-    case PermissionType::MediaAudioCapture: // voice search (FEATURES T15)
+    case PermissionType::MediaAudioCapture: // voice search
     case PermissionType::MediaVideoCapture:
     case PermissionType::MediaAudioVideoCapture:
     case PermissionType::Geolocation:

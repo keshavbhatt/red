@@ -14,7 +14,7 @@ namespace red::ui {
 class Actions;
 class RailButton;
 
-/// The brand rail on the left of the window (DESIGN.md §2): the mode switch
+/// The brand rail on the left of the window: the mode switch
 /// (YouTube, YouTube Music, TV), navigation, the Download call-to-action, the
 /// downloads badge, mini player, settings, the overflow menu and the labels
 /// toggle. Icons only (52 px) or icons with labels (200 px). Pure

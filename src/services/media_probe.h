@@ -15,7 +15,7 @@ class QTemporaryFile;
 
 namespace red::services {
 
-/// Runs `yt-dlp -J` for a URL and hands back a typed MediaInfo (FEATURES E3).
+/// Runs `yt-dlp -J` for a URL and hands back a typed MediaInfo.
 /// Playlists and channels are probed flat (entries without formats).
 class MediaProbe : public QObject
 {

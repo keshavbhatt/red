@@ -8,7 +8,7 @@ namespace red::core {
 class Settings;
 
 /// Resolves the Theme setting (System/Light/Dark) into an effective colour
-/// scheme, following the platform live when set to System (FEATURES A1, A2).
+/// scheme, following the platform live when set to System.
 /// Applying palettes to widgets is the UI layer's job; this class only decides.
 class ThemeService : public QObject
 {

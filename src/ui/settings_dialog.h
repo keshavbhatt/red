@@ -24,7 +24,7 @@ class RequestInterceptor;
 
 namespace red::ui {
 
-/// Settings (DESIGN.md §4): sidebar navigation with seven pages of grouped
+/// Settings: sidebar navigation with seven pages of grouped
 /// cards. Widgets write straight to core::Settings; nothing is buffered.
 /// Destructive or engine-level operations are signalled to the window.
 class SettingsDialog : public QDialog

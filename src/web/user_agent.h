@@ -26,7 +26,7 @@ namespace red::web {
 [[nodiscard]] QString signInUserAgent(core::SignInUserAgent choice, const QString& userOverride,
                                       const QString& engineDefault);
 
-/// TV mode (ADR-001, LESSONS V1): what `navigator.userAgent` reports inside
+/// TV mode: what `navigator.userAgent` reports inside
 /// Leanback — an old Cobalt so YouTube does not assume Widevine.
 [[nodiscard]] QString tvNavigatorUserAgent(const QString& appVersion);
 /// TV mode: what www.youtube.com sees on the wire — a newer Cobalt for the

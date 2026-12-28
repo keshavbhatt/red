@@ -69,13 +69,13 @@ WebProfile::WebProfile(core::Settings& settings, const QString& appVersion, QObj
     configureStorage();
     // After the storage path: the exporter asks the store to load every
     // persisted cookie, and before configureStorage() that store is empty
-    // (the sign-in would never reach yt-dlp, ADR-006).
+    // (the sign-in would never reach yt-dlp).
     m_cookies = std::make_unique<CookieExporter>(cookieStore(), persistentStoragePath() + u"/Cookies"_s);
     // Reconcile YouTube's PREF with our theme now: the exporter has read the
     // persisted cookies, so the other PREF flags are known and kept, and the
     // cookieChanged hook below only fires when YouTube rewrites the cookie
     // (a fresh profile, or a theme changed since the last run, would
-    // otherwise show the wrong page theme) (ADR-009).
+    // otherwise show the wrong page theme).
     applyThemeCookie();
     configureUserAgent();
     configureAttributes();
@@ -147,7 +147,7 @@ QStringList WebProfile::storageRoots() const
 void WebProfile::configureUserAgent()
 {
     // The engine default is read once; effectiveUserAgent keeps it as it is
-    // for YouTube and applies the mode / override (ADR-001, ADR-008).
+    // for YouTube and applies the mode / override.
     static const QString engineDefault = QWebEngineProfile::defaultProfile()->httpUserAgent();
     setHttpUserAgent(effectiveUserAgent(engineDefault, m_settings.userAgentOverride(), m_mode, m_appVersion));
     m_interceptor->setSignInUserAgent(

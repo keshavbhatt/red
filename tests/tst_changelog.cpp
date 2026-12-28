@@ -76,7 +76,7 @@ private Q_SLOTS:
         const QString text = QString::fromUtf8(file.readAll());
         QVERIFY2(!changelogSection(text, QString::fromLatin1(RED_VERSION)).isEmpty(),
                  "CHANGELOG.md has no section for the project version");
-        // Owner's rule (CLAUDE.md): accounts and licensing never appear in
+        // Accounts and licensing never appear in
         // user-facing release notes, and this file feeds the What's new dialog.
         static const QRegularExpression kForbidden(
             u"licen[cs]e|licensing|\\baccounts?\\b|checkout|evaluation|\\btrial\\b|Red Pro|activation"_s,

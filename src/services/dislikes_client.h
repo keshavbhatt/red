@@ -13,7 +13,7 @@ class Settings;
 
 namespace red::services {
 
-/// Return YouTube Dislike (FEATURES D14): fetches the estimated dislike count
+/// Return YouTube Dislike: fetches the estimated dislike count
 /// for a video from returnyoutubedislikeapi.com, cached per session.
 class DislikesClient : public QObject
 {

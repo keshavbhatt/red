@@ -12,7 +12,7 @@ class QTextBrowser;
 
 namespace red::ui {
 
-/// Release notes from the bundled CHANGELOG.md (FEATURES S12): shown once per version on the
+/// Release notes from the bundled CHANGELOG.md: shown once per version on the
 /// first start that has not seen them, and on demand from About. A Version picker browses every
 /// release in the changelog; it opens on the running version.
 class WhatsNewDialog : public QDialog

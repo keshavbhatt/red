@@ -7,7 +7,7 @@
 
 namespace red::platform::linux_ {
 
-/// org.freedesktop.Notifications client over QtDBus (ADR-009, FEATURES N1).
+/// org.freedesktop.Notifications client over QtDBus.
 /// Tracks the server-assigned ids so ActionInvoked / NotificationClosed are
 /// matched to *our* notifications only.
 class FreedesktopNotifier : public core::INotifier

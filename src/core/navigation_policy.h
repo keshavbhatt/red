@@ -2,7 +2,7 @@
 
 #include <QUrl>
 
-// Pure navigation rules (FEATURES S11): what stays in the app and what goes
+// Pure navigation rules: what stays in the app and what goes
 // to the system browser.
 namespace red::core {
 

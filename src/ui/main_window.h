@@ -39,7 +39,7 @@ class AccountDialog;
 class TrayController;
 class OverlayButton;
 
-/// Top-level window (DESIGN.md §2): rail | page | downloads panel. Owns the
+/// Top-level window: rail | page | downloads panel. Owns the
 /// controllers and implements the window-level behaviours (modes, fullscreen,
 /// mini player, close-to-tray). Everything else is delegated.
 class MainWindow : public QMainWindow
@@ -60,13 +60,13 @@ public Q_SLOTS:
     void toggleVisibility();
     void openUrl(const QString& url);
     void downloadUrl(const QString& url);
-    /// Switches Desktop / TV / Music (ADR-001, ADR-013); `target` is loaded in the new mode.
+    /// Switches Desktop / TV / Music; `target` is loaded in the new mode.
     void setMode(core::AppMode mode, std::optional<QUrl> target = std::nullopt);
     void showSettings();
     void showShortcuts();
     void showAbout();
     void showAccount();
-    /// Headless verification aid (ADR-010): opens a screen by name —
+    /// Headless verification aid: opens a screen by name:
     /// "about", "shortcuts", "account", "link", "whatsnew", "tray" (the tray menu,
     /// popped up over the window).
     void debugOpen(const QString& what);

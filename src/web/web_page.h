@@ -11,7 +11,7 @@ class WebProfile;
 
 /// The page hosting YouTube. Routes the page console to the `red.web.js`
 /// logging category, sends link clicks that leave YouTube/Google to the
-/// system browser (FEATURES S11) and hosts window.open() targets (sign-in)
+/// system browser and hosts window.open() targets (sign-in)
 /// in PopupWindows.
 class WebPage : public QWebEnginePage
 {

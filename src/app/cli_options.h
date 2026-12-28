@@ -7,7 +7,7 @@
 
 #include <optional>
 
-// Command line surface (FEATURES S10). Every option maps to a UI action or a
+// Command line surface. Every option maps to a UI action or a
 // startup mode.
 namespace red::app {
 
@@ -46,7 +46,7 @@ struct CliParseResult
 /// Always ends with a "raise" unless --quit was given.
 [[nodiscard]] QList<QJsonObject> commandsFor(const CliOptions& options);
 
-// Command vocabulary shared by sender and receiver (W-ADR-010).
+// Command vocabulary shared by sender and receiver.
 namespace cmd {
 inline constexpr auto kKey = "cmd";
 inline constexpr auto kUrlKey = "url";

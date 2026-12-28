@@ -66,7 +66,7 @@ private Q_SLOTS:
         QVERIFY(useSoftwareGpu(HardwareAcceleration::Off, false)); // Off always software
         QVERIFY(!useSoftwareGpu(HardwareAcceleration::Auto, false));
         QVERIFY(useSoftwareGpu(HardwareAcceleration::Auto, true)); // auto-disabled -> software
-        // Auto + auto-disabled fully disables the GPU (ADR-032; --disable-gpu,
+        // Auto + auto-disabled fully disables the GPU (--disable-gpu,
         // not SwiftShader, is what avoids the Wayland screen-capture EGL hang).
         const QStringList fallback = chromiumFlags(HardwareAcceleration::Auto, true);
         QVERIFY(fallback.contains(u"--disable-gpu"_s));
@@ -103,18 +103,18 @@ private Q_SLOTS:
                                                   {u"--enable-blink-features=MiddleClickAutoscroll"_s});
         QCOMPARE(merged.count(u"--enable-blink-features="_s), 1);
         QVERIFY(merged.contains(u"Foo"_s) && merged.contains(u"MiddleClickAutoscroll"_s));
-        // GPU-off fully disables the GPU process (ADR-032) — the only thing that
+        // GPU-off fully disables the GPU process, the only thing that
         // avoids the Wayland screen-capture EGL_BAD_DISPLAY hang.
         const QStringList off = chromiumFlags(HardwareAcceleration::Off);
         QVERIFY(off.contains(u"--disable-gpu"_s));
         QVERIFY(!chromiumFlags(HardwareAcceleration::On).contains(u"--disable-gpu"_s));
         QVERIFY(autoFlags.join(u' ').contains(u"--disable-features=HardwareMediaKeyHandling"_s));
 #ifdef Q_OS_LINUX
-        // Hardware video decode is off on Linux (ADR-032): its dmabuf frames
+        // Hardware video decode is off on Linux: its dmabuf frames
         // crash the compositor GL context on many Mesa/Wayland/snap stacks.
         QVERIFY(autoFlags.contains(u"--disable-accelerated-video-decode"_s));
         QVERIFY(chromiumFlags(HardwareAcceleration::On).contains(u"--disable-accelerated-video-decode"_s));
-        // FEATURES D5: opt-in hardware decode flips to VA-API features.
+        // opt-in hardware decode flips to VA-API features.
         const QStringList hw = chromiumFlags(HardwareAcceleration::Auto, false, true);
         QVERIFY(!hw.contains(u"--disable-accelerated-video-decode"_s));
         QVERIFY(hw.join(u' ').contains(u"VaapiVideoDecodeLinuxGL"_s));

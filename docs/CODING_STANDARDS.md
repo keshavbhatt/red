@@ -1,12 +1,11 @@
-# Coding Standards — new-red (Qt 6 / C++20)
+# Coding Standards: Red (Qt 6 / C++20)
 
-These are the rules the rewrite follows. They are binding for every commit. When a rule is
-violated for a good reason, the reason goes in a code comment and (if architectural) in
-`DOCS/DECISIONS.md`.
+These are the rules the code follows. They are binding for every commit. When a rule is
+violated for a good reason, the reason goes in a code comment.
 
-The document is deliberately opinionated. The original Red v9 (like the original whatsie) grew into a few
+The document is deliberately opinionated. Red 9 grew into a few
 giant classes with UI, business logic, JavaScript strings and settings access all mixed
-together; whatly fixed much of that but at the cost of size. The goal here is **small,
+together. The goal here is **small,
 boring, testable code**.
 
 ---
@@ -16,7 +15,7 @@ boring, testable code**.
 | Item | Rule |
 |---|---|
 | Language | C++20 (`CMAKE_CXX_STANDARD 20`, `CMAKE_CXX_STANDARD_REQUIRED ON`, no extensions) |
-| Qt | Qt 6.8 LTS minimum (see `DECISIONS.md` ADR-001). No Qt5 compatibility shims. |
+| Qt | Qt 6.8 LTS minimum. No Qt5 compatibility shims. |
 | Build | CMake ≥ 3.21, `qt_standard_project_setup()`, `qt_add_executable`, `qt_add_resources`, `qt_add_translations`. No qmake. |
 | Compiler | GCC ≥ 12 / Clang ≥ 15 / MSVC 2022. Warnings on: `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wnon-virtual-dtor -Wold-style-cast`. Warnings are errors in CI (`-Werror` behind `RED_WERROR` option). |
 | Formatting | `clang-format` with the repo `.clang-format`. Formatting is not reviewed by humans; CI runs `clang-format --dry-run --Werror`. |
@@ -28,7 +27,7 @@ boring, testable code**.
 ## 2. Project layout
 
 ```
-new-red/
+red/
 ├── CMakeLists.txt              # top-level; options, Qt find, subdirs
 ├── cmake/                      # helper modules (Version.cmake, Packaging.cmake, Warnings.cmake)
 ├── src/
@@ -52,7 +51,7 @@ new-red/
 ├── tests/                      # one tst_<module>.cpp per core module + a smoke test
 ├── packaging/                  # snap/, flatpak/, debian/, appimage/, windows/
 ├── translations/               # *.ts (optional, later milestone)
-└── DOCS/                       # everything about the project, see DOCS/README.md
+└── docs/                       # contributor docs (this file)
 ```
 
 Dependency direction is strict and one-way:
@@ -109,7 +108,7 @@ One class per file pair. Header guards: `#pragma once`.
    owned by `Application`, passed by reference to whoever needs it). Nothing else may be
    reached through a global. **Pass dependencies through constructors.**
 6. `Q_OBJECT` on every `QObject` subclass. `Q_DISABLE_COPY_MOVE` on every `QObject` subclass.
-7. Prefer composition over inheritance. Do not subclass `QMainWindow` to hold app logic — the
+7. Prefer composition over inheritance. Do not subclass `QMainWindow` to hold app logic - the
    window owns controllers, it isn't one.
 8. Hard size limits: a class > 500 lines or a function > 60 lines is a review blocker. Split it.
 9. No `friend`. No `protected` data members.
@@ -122,14 +121,14 @@ One class per file pair. Header guards: `#pragma once`.
 
 * **Signals/slots**: always the pointer-to-member-function syntax. `SIGNAL()`/`SLOT()` string
   macros are forbidden. Lambdas must capture `this` only when a context object is given:
-  `connect(obj, &Obj::sig, this, [this]{ … });` — never a context-less lambda on a long-lived
+  `connect(obj, &Obj::sig, this, [this]{ … });` - never a context-less lambda on a long-lived
   sender.
 * **No `.ui` files.** Build widgets in code. Reasons: diffable, testable, no `ui_*.h` coupling,
   no generated-code mystery. Layouts belong in a private `setupUi()` method that is only layout,
   no logic.
 * **Strings**: `QStringLiteral("…")` for literals, `u"…"_s` (`using namespace Qt::StringLiterals`)
   is acceptable and preferred in new code. `tr()` for anything the user sees. No `QString::fromLatin1`
-  for constants. Never build JavaScript by string concatenation — see §7.
+  for constants. Never build JavaScript by string concatenation - see §7.
 * **Containers**: `QList`/`QHash` when the value crosses a Qt API boundary; `std::` otherwise.
   Iterate with range-for; `qAsConst`/`std::as_const` when iterating a Qt container that would detach.
 * **Enums** used in settings or signals are `enum class` registered with `Q_ENUM`/`Q_ENUM_NS`.
@@ -152,7 +151,7 @@ One class per file pair. Header guards: `#pragma once`.
 * No exceptions across Qt boundaries. Internal code may use exceptions for programmer
   errors only; never for control flow. Qt is compiled without exception guarantees anyway.
 * Fallible operations return `std::optional<T>` or a small `Result<T>` (`std::expected` once
-  the minimum compiler allows) — never a bool plus out-parameter.
+  the minimum compiler allows) - never a bool plus out-parameter.
 * Every failure that the user could care about is logged with a category and surfaced through
   a signal (`errorOccurred(QString userMessage)`), never a `QMessageBox` from inside `core/`
   or `web/`. Only `ui/` shows dialogs.
@@ -169,8 +168,8 @@ YouTube changes without notice. The rewrite treats every injected script as a
    `QWebEngineScript` with explicit `injectionPoint`, `worldId` and `runsOnSubFrames`, on the
    **profile-level** collection (`profile->scripts()`), registered before the first load.
    Page-level collections are not used: on Qt 6.11, changing `page->scripts()` right before a
-   navigation drops `DocumentCreation` injection for that navigation (ADR-006).
-   No JavaScript inside C++ string literals. No `runJavaScript(QString::arg(...))` templating —
+   navigation drops `DocumentCreation` injection for that navigation.
+   No JavaScript inside C++ string literals. No `runJavaScript(QString::arg(...))` templating -
    pass data through `QWebChannel` or through a single `window.__red` config object
    injected once. User-provided text (phone numbers, deep-link text) never reaches JS by
    concatenation; build URLs in C++ or serialise through `QJsonDocument`.
@@ -206,7 +205,7 @@ YouTube changes without notice. The rewrite treats every injected script as a
   ```
 * Keys are `constexpr` in `settings_keys.h`; never spelled twice.
 * Settings emit a signal on change; UI and web layers *react* to the signal. Nobody polls.
-* No migration code from Red v9 — see project brief; a fresh profile is acceptable.
+* No migration code from Red 9; a fresh profile is acceptable.
 
 ---
 
@@ -217,7 +216,7 @@ YouTube changes without notice. The rewrite treats every injected script as a
 * `web/` gets tests for the script bundle (files exist, parse as JS via a tiny `QJSEngine`
   syntax check) and for the user-agent/permission logic.
 * `ui/` gets a smoke test: construct `MainWindow` offscreen (`QT_QPA_PLATFORM=offscreen`),
-  show, process events, destroy — no crash, no leak warnings.
+  show, process events, destroy - no crash, no leak warnings.
 * Tests use only public API. If something is untestable through public API, the design is wrong.
 * Test file naming: `tests/tst_<module>.cpp`, one `QObject` class per file, `QTEST_MAIN` or
   `QTEST_GUILESS_MAIN`.
@@ -229,14 +228,12 @@ YouTube changes without notice. The rewrite treats every injected script as a
 * Conventional commits: `feat:`, `fix:`, `refactor:`, `docs:`, `build:`, `test:`, `chore:`.
   Scope in parentheses is the layer/module: `feat(tray): …`.
 * One logical change per commit. A commit must build and pass tests on its own.
-* Every feature PR updates `DOCS/PROGRESS.md` and, if it adds a user-visible option,
-  `DOCS/FEATURES.md`.
 * No commented-out code. No `TODO` without an issue number: `// TODO(#42): …`.
 * No dead code "for later". Git remembers.
 
 ---
 
-## 11. Things explicitly banned (lessons from Red v9, whatsie, TV-mode research)
+## 11. Things explicitly banned (lessons from earlier projects)
 
 | Banned | Why | Do instead |
 |---|---|---|
@@ -262,6 +259,4 @@ YouTube changes without notice. The rewrite treats every injected script as a
 - [ ] Unit tests for all `core/` logic touched; smoke test still passes.
 - [ ] Works on Linux (X11 + Wayland); Windows/macOS-specific code behind platform backends.
 - [ ] Logging category added/used; no silent failures.
-- [ ] `DOCS/FEATURES.md` row updated (status, implementing class).
-- [ ] `DOCS/PROGRESS.md` entry.
-- [ ] No new third-party dependency without an ADR in `DOCS/DECISIONS.md`.
+- [ ] No new third-party dependency without the maintainer's agreement.

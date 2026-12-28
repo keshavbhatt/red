@@ -3,7 +3,7 @@
 //           TV identification: JSON.parse results, fetch Response bodies, XHR
 //           bodies, and the inline ytInitialPlayerResponse / ytInitialData.
 //           Installing the hooks once at DocumentCreation, before any page
-//           script runs, removes the need to hold early requests (LESSONS V3).
+//           script runs, removes the need to hold early requests.
 // depends:  standard JSON / fetch / XMLHttpRequest; YouTube globals by name only
 // verified: 2026-09-06
 // on-fail:  the original functions keep working; a throwing modifier is skipped

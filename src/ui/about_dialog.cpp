@@ -125,7 +125,7 @@ void AboutDialog::setupUi()
     links->addStretch(1);
     root->addLayout(links);
 
-    // Two apps that fit Red, side by side (KtechpitApps, ADR-025); hidden when switched off.
+    // Two apps that fit Red, side by side (KtechpitApps); hidden when switched off.
     auto* otherApps = new ktechpit::AppStrip(u"about"_s, 2, ktechpit::AppStrip::Orientation::Horizontal, this);
     root->addWidget(otherApps);
 

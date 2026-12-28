@@ -6,8 +6,8 @@
 
 namespace red::web {
 
-/// The single QWebChannel object exposed to injected scripts as `bridge`
-/// (ADR-006/007). JS → C++ are the public slots; C++ → JS are the signals.
+/// The single QWebChannel object exposed to injected scripts as `bridge`.
+/// JS → C++ are the public slots; C++ → JS are the signals.
 /// Keep the surface tiny and documented in scripts/README.md.
 class Bridge : public QObject
 {

@@ -40,7 +40,7 @@ DownloadRunner::DownloadRunner(quint64 jobId, QString program, QStringList argum
 
 DownloadRunner::~DownloadRunner()
 {
-    // The cookies file (ADR-006) must not outlive the process; QTemporaryFile
+    // The cookies file must not outlive the process; QTemporaryFile
     // removes it on destruction, after the process is gone.
     if (m_process->state() != QProcess::NotRunning) {
         m_process->kill();

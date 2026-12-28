@@ -23,7 +23,7 @@ namespace red::ui {
 
 class ThumbnailCache;
 
-/// The slide-in downloads panel (DESIGN.md §2): header with the engine chip,
+/// The slide-in downloads panel: header with the engine chip,
 /// the card list, an empty state, and the "Save to" footer. Presentation only;
 /// DownloadsHub wires the actions.
 class DownloadsPanel : public QFrame

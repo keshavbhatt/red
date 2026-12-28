@@ -10,7 +10,7 @@ class QWebEngineProfile;
 
 namespace red::web {
 
-/// Installs the injected scripts on the profile-level collection (ADR-006).
+/// Installs the injected scripts on the profile-level collection.
 /// Scripts are addressed by name; re-installing replaces. The bootstrap
 /// bundle (config + qwebchannel.js + bootstrap.js + the DocumentCreation
 /// feature scripts) is one script so its order is guaranteed.

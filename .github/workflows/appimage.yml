@@ -1,8 +1,8 @@
 # A version tag (v10.3.2) also builds an x86_64 AppImage and attaches it to the GitHub release
 # that release.yml creates for the tag. The AppImage bundles the official Qt 6.11 binaries with
 # Qt WebEngine and the download engine's JavaScript runtime (Deno, pinned as in the snap and the
-# Flatpak); ffmpeg comes from the system, as everywhere (CLAUDE.md). Recipe from whatsie's
-# linux-bundles.yml (ADR-024).
+# Flatpak); ffmpeg comes from the system, as everywhere. Recipe from whatsie's
+# linux-bundles.yml.
 #
 # Run by hand (Actions, appimage, Run workflow) with a `tag` it (re)builds for that existing tag
 # and replaces its release's AppImage. Nothing is kept as a workflow artifact.

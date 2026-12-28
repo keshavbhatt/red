@@ -34,7 +34,7 @@ namespace red::ui {
 
 class ThumbnailCache;
 
-/// "Save video" (DESIGN.md §3): probes the URL, shows the hero, the Video /
+/// "Save video": probes the URL, shows the hero, the Video /
 /// Audio / Advanced options and, for playlists, the entry picker. Produces a
 /// DownloadJob for the queue. Defaults come from Settings; nothing is written
 /// back except the folder when changed.

@@ -13,7 +13,7 @@ namespace red::ui {
 class Actions;
 
 /// Read-only list of keyboard shortcuts, generated from the shared Actions so
-/// it can never drift from the real bindings (FEATURES S26). Grouped by what
+/// it can never drift from the real bindings. Grouped by what
 /// the keys do, with the page's own player keys listed for completeness.
 class ShortcutsDialog : public QDialog
 {

@@ -20,8 +20,8 @@ class WebView;
 
 namespace red::ui {
 
-/// Routes the page's media state to MPRIS, the screen inhibitor and the tray
-/// (ADR-007), and MPRIS/tray commands back to the page.
+/// Routes the page's media state to MPRIS, the screen inhibitor and the tray,
+/// and MPRIS/tray commands back to the page.
 class MediaController : public QObject
 {
     Q_OBJECT

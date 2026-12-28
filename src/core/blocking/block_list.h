@@ -5,7 +5,7 @@
 #include <QStringList>
 #include <QUrl>
 
-// The network layer of ad blocking (ADR-003). A BlockList is an immutable
+// The network layer of ad blocking. A BlockList is an immutable
 // snapshot: the interceptor holds a shared_ptr to it and swaps the pointer on
 // settings change, so the IO thread never locks or reads settings.
 namespace red::core {

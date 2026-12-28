@@ -3,7 +3,7 @@
 #include <QString>
 #include <QStringList>
 
-// Process-wide log sink (FEATURES P10). Installs a Qt message handler that
+// Process-wide log sink. Installs a Qt message handler that
 // formats every message once, forwards it to the previous handler (stderr /
 // QTest), appends it to an optional log file and keeps the last N lines in
 // memory for "Copy diagnostics".

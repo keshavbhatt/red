@@ -1,5 +1,5 @@
 // name:     theme-control
-// purpose:  make the page follow Red's theme setting (FEATURES D1). YouTube
+// purpose:  make the page follow Red's theme setting. YouTube
 //           keys its dark styling on the `dark` attribute of <html>; forcing
 //           that attribute is enough and survives navigation (YouTube only
 //           re-derives it when its own theme menu is used).

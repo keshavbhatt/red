@@ -1,6 +1,6 @@
 # A version tag (v10.3.1) becomes a GitHub release whose notes are that version's section of
 # CHANGELOG.md. The tag must match project(VERSION) in CMakeLists.txt and the section must be
-# dated (the release checklist in CLAUDE.md); otherwise the job fails and nothing is
+# dated (the release checklist in packaging/README.md); otherwise the job fails and nothing is
 # released. The snap for the tag is built and published by snap.yml; the Flatpak by Flathub.
 name: release
 

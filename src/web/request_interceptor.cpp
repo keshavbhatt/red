@@ -60,7 +60,7 @@ void RequestInterceptor::interceptRequest(QWebEngineUrlRequestInfo& info)
         info.setHttpHeader("User-Agent",
                            host == QLatin1StringView("www.youtube.com") ? youtubeUa : genericUa);
     } else if (!signInUa.isEmpty() && isGoogleSignInHost(host)) {
-        // Google rejects embedded Chrome on its sign-in pages (ADR-008).
+        // Google rejects embedded Chrome on its sign-in pages.
         info.setHttpHeader("User-Agent", signInUa);
     }
     if (list->isEmpty() || url.scheme() == u"data"_s || url.scheme() == u"blob"_s) {

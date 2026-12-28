@@ -1,5 +1,5 @@
 // name:     tv/input
-// purpose:  mouse & keyboard conveniences for Leanback (FEATURES T4):
+// purpose:  mouse & keyboard conveniences for Leanback:
 //           right click = back, wheel swallowed, cursor hidden when idle,
 //           Ctrl+D downloads the current video, +/- volume, M mute, C captions,
 //           D/A speed (Shift for larger steps), all only when the page has focus.

@@ -1,6 +1,6 @@
 // name:     tv/gamepad
-// purpose:  turn Standard Gamepad input into the key events Leanback reads
-//           (FEATURES T5), with repeat and stick-as-dpad. A is held like a
+// purpose:  turn Standard Gamepad input into the key events Leanback reads,
+//           with repeat and stick-as-dpad. A is held like a
 //           remote's OK button: keydown on press, keyup on release, so holding
 //           it opens Leanback's video menu (Watch later, Save to playlist).
 // depends:  navigator.getGamepads; Leanback reading keyCode on document keydown,
@@ -16,7 +16,7 @@
     var enabled = !!(red.config.tv && red.config.tv.gamepad);
     red.onConfig(function (c) { enabled = !!(c.tv && c.tv.gamepad); });
 
-    // Standard Gamepad button index → keyCode (LESSONS V7 fixed).
+    // Standard Gamepad button index → keyCode.
     var BUTTONS = {
         0: 13,   // A → Enter
         1: 27,   // B → Escape (back)

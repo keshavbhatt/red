@@ -3,7 +3,7 @@
 #include <QJsonObject>
 #include <QString>
 
-// What is playing in the page, as reported by media-session.js (ADR-007).
+// What is playing in the page, as reported by media-session.js.
 namespace red::core {
 
 struct MediaState

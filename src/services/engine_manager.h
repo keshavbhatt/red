@@ -21,7 +21,7 @@ class Settings;
 
 namespace red::services {
 
-/// Provisions and updates the download engine (ADR-004): yt-dlp, a JavaScript
+/// Provisions and updates the download engine: yt-dlp, a JavaScript
 /// runtime and ffmpeg, into <AppData>/engine, verifying SHA-256 where the
 /// release publishes sums. Everything is asynchronous; progress goes out as
 /// status changes for the UI's setup sheet and settings card.

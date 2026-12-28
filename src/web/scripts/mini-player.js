@@ -1,5 +1,5 @@
 // name:     mini-player
-// purpose:  page side of the mini player (FEATURES D6): when C++ shrinks the
+// purpose:  page side of the mini player: when C++ shrinks the
 //           window, hide everything but the player and let it fill the viewport.
 // depends:  #movie_player, #masthead-container, ytd-watch-flexy structure;
 //           Shorts: #shorts-player, reel-action-bar-view-model,

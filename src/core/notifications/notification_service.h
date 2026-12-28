@@ -10,7 +10,7 @@ namespace red::core {
 class Settings;
 
 /// Assigns ids, fills defaults (desktop entry) and routes a notification to
-/// the primary backend with an optional fallback (FEATURES S6).
+/// the primary backend with an optional fallback.
 class NotificationService : public QObject
 {
     Q_OBJECT

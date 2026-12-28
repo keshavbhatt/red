@@ -13,8 +13,8 @@ namespace red::web {
 class FullScreenHint;
 class WebProfile;
 
-/// Hosts window.open() targets that stay in-app — Google sign-in pop-ups
-/// (FEATURES S11). External targets are sent to the browser and the window
+/// Hosts window.open() targets that stay in-app, such as Google sign-in
+/// pop-ups. External targets are sent to the browser and the window
 /// closes itself. Esc / close button always work.
 class PopupWindow : public QWidget
 {

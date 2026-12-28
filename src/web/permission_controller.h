@@ -10,7 +10,7 @@ class QWebEngineProfile;
 
 namespace red::web {
 
-/// Decides web permission requests (FEATURES T15: microphone for voice search).
+/// Decides web permission requests (the microphone for voice search).
 ///
 /// Answers to a media `permissionRequested` are session-scoped in Qt WebEngine;
 /// only `QWebEngineProfile::queryPermission(...).grant()` reaches the on-disk

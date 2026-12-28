@@ -13,7 +13,7 @@ class QWebEngineCookieStore;
 namespace red::web {
 
 /// Mirrors the profile's cookie store for the YouTube/Google domains so a
-/// Netscape cookie file can be produced for yt-dlp at any moment (ADR-006).
+/// Netscape cookie file can be produced for yt-dlp at any moment.
 /// The mirror is kept live through cookieAdded/cookieRemoved.
 class CookieExporter : public QObject
 {

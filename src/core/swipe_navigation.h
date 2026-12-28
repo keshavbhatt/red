@@ -2,7 +2,7 @@
 
 #include <QPoint>
 
-// Two-finger touchpad swipe to go back and forward (issue #18, ADR-022). Pure bookkeeping:
+// Two-finger touchpad swipe to go back and forward (issue #18). Pure bookkeeping:
 // the view feeds it the touchpad gesture as it arrives (with its begin / update / end phases)
 // and the scroll the page handed back unused; it answers how far the swipe has gone and,
 // once the fingers lift, whether to navigate.

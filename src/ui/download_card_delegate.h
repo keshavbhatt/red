@@ -13,7 +13,7 @@ namespace red::ui {
 
 class ThumbnailCache;
 
-/// Paints one download as a card (DESIGN.md §2): thumbnail with a state bar,
+/// Paints one download as a card: thumbnail with a state bar,
 /// title, status line, progress and hover actions. Actions are hit-tested in
 /// editorEvent and reported through the signals.
 class DownloadCardDelegate : public QStyledItemDelegate

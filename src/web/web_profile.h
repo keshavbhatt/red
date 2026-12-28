@@ -17,8 +17,8 @@ class ScriptBundle;
 
 /// The one persistent profile of the application. Storage paths, cookie
 /// policy, user agent, engine attributes, the request interceptor and the
-/// injected script bundle are configured here and nowhere else (ADR-006).
-/// The active AppMode (ADR-001) changes the UA and the script set.
+/// injected script bundle are configured here and nowhere else.
+/// The active AppMode changes the UA and the script set.
 class WebProfile : public QWebEngineProfile
 {
     Q_OBJECT

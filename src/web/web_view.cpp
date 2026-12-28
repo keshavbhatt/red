@@ -67,7 +67,7 @@ WebView::WebView(core::Settings& settings, core::ThemeService& theme, const QStr
         }
     });
 
-    // One channel per page exposing the profile's bridge object (ADR-006).
+    // One channel per page exposing the profile's bridge object.
     auto* channel = new QWebChannel(m_page);
     channel->registerObject(u"bridge"_s, &m_profile->bridge());
     m_page->setWebChannel(channel, QWebEngineScript::MainWorld);
@@ -264,7 +264,7 @@ void WebView::updateDownloadable()
     }
 }
 
-/// Google's "Couldn't sign you in" (embedded-browser check, ADR-008) sticks to
+/// Google's "Couldn't sign you in" (embedded-browser check) sticks to
 /// the session: once rejected, every later attempt lands on /signin/rejected
 /// before the form even shows. Clearing Google's cookies and re-entering the
 /// flow once is enough now that the sign-in hosts see a Firefox identity.
@@ -458,7 +458,7 @@ bool WebView::eventFilter(QObject* watched, QEvent* event)
     return QWebEngineView::eventFilter(watched, event);
 }
 
-// ---- two-finger swipe (ADR-022) ----------------------------------------------
+// ---- two-finger swipe ----------------------------------------------
 //
 // The touchpad gesture reaches the page through the filter above, with its phases; the
 // scroll the page did not use comes back to wheelEvent() without them. Only that unused
@@ -507,7 +507,7 @@ void WebView::wheelEvent(QWheelEvent* event)
     QWebEngineView::wheelEvent(event);
 }
 
-// RED_DEBUG_SWIPE=<seconds>:<dx>:<steps>[:<hold ms>][;…] (ADR-010): plays touchpad swipes into
+// RED_DEBUG_SWIPE=<seconds>:<dx>:<steps>[:<hold ms>][;…]: plays touchpad swipes into
 // the page at those times after start, `steps` movements of `dx` px (classic scrolling:
 // positive = towards the left edge = Back), holding before the fingers lift when asked (for a grab).
 void WebView::scheduleDebugSwipes()

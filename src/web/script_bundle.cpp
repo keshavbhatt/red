@@ -38,7 +38,7 @@ QString ScriptBundle::readResource(const QString& resourcePath)
 QStringList ScriptBundle::bootstrapResources(core::AppMode mode)
 {
     // Order matters: hooks.js provides the JSON/fetch/XHR modifier registry
-    // every other script registers into (LESSONS V3).
+    // every other script registers into.
     static const QStringList kShared{
         u":/scripts/hooks.js"_s,
         u":/scripts/adblock.js"_s,

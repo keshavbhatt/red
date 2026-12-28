@@ -37,7 +37,7 @@ EngineComponent ytdlpComponent(const QString& os, const QString& cpu)
         c.assetName = u"yt-dlp_macos"_s;
         c.installName = u"yt-dlp"_s;
     } else {
-        // Standalone glibc build: no Python on the host (ADR-004).
+        // Standalone glibc build: no Python on the host.
         c.assetName = isArm64(cpu) ? u"yt-dlp_linux_aarch64"_s : u"yt-dlp_linux"_s;
         c.installName = u"yt-dlp"_s;
     }

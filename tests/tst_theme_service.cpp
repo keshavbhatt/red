@@ -53,7 +53,7 @@ private Q_SLOTS:
     {
         QVERIFY(ThemeService::lightPalette().color(QPalette::Window) !=
                 ThemeService::darkPalette().color(QPalette::Window));
-        // Selection is Red's red (ADR-023), with white text on it.
+        // Selection is Red's red, with white text on it.
         for (const QPalette& palette : {ThemeService::darkPalette(), ThemeService::lightPalette()}) {
             QCOMPARE(palette.color(QPalette::Highlight), QColor(0xFF, 0x00, 0x33));
             QCOMPARE(palette.color(QPalette::HighlightedText), QColor(Qt::white));

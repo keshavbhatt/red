@@ -8,8 +8,8 @@
 
 namespace red::platform {
 
-/// Exposes the page's playback to the desktop as an MPRIS player (FEATURES
-/// D7, ADR-007): media keys, KDE/GNOME media applets, `playerctl`. The Linux
+/// Exposes the page's playback to the desktop as an MPRIS player:
+/// media keys, KDE/GNOME media applets, `playerctl`. The Linux
 /// backend registers org.mpris.MediaPlayer2.red over QDBus; other platforms
 /// get a null implementation.
 class MprisService : public QObject

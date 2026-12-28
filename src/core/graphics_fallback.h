@@ -5,8 +5,8 @@
 
 #include <functional>
 
-// One-shot fallback from a failed Wayland RHI/GPU init to the XCB platform
-// (FEATURES S20). Pure decision helpers; the wiring lives in main().
+// One-shot fallback from a failed Wayland RHI/GPU init to the XCB
+// platform. Pure decision helpers; the wiring lives in main().
 namespace red::core {
 
 /// True when a Qt/Chromium log line signals the graphics backend failed to

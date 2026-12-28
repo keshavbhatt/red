@@ -1,6 +1,6 @@
 // name:     hide-shorts
-// purpose:  remove Shorts shelves and entries from feeds (FEATURES D9, T11),
-//           matched by renderer shape, never by localised text (LESSONS V6).
+// purpose:  remove Shorts shelves and entries from feeds,
+//           matched by renderer shape, never by localised text.
 // depends:  __red.hooks; reelShelfRenderer / richShelfRenderer /
 //           shortsLockupViewModel / reelItemRenderer; guide entries by href
 // verified: 2026-09-06

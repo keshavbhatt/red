@@ -9,7 +9,7 @@ class QLocalServer;
 
 namespace red::app {
 
-/// Single-instance guard and command channel (ADR-010, FEATURES S8).
+/// Single-instance guard and command channel.
 /// The first process to listen on the named local socket is the primary;
 /// later processes detect it, forward JSON commands and exit.
 /// The key must include the profile name so different profiles can coexist.

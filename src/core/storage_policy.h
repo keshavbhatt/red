@@ -3,7 +3,7 @@
 #include <QString>
 #include <QStringList>
 
-// Guards around destructive storage operations (FEATURES P5). W#230: a
+// Guards around destructive storage operations. W#230: a
 // cache-clear once deleted a user's home directory. Nothing is removed
 // unless it passes isSafeToDelete().
 namespace red::core {

@@ -316,8 +316,8 @@ QStringList downloadArguments(const DownloadOptions& options, const EnginePaths&
 {
     QStringList args = baseArguments(paths);
     args << u"--newline"_s << u"--no-quiet"_s << u"--progress"_s << u"--continue"_s << u"--no-overwrites"_s;
-    // Machine-readable progress: one JSON object per line behind a fixed prefix
-    // (ADR-005). `|` gives a default for empty fields so the JSON stays valid.
+    // Machine-readable progress: one JSON object per line behind a fixed
+    // prefix. `|` gives a default for empty fields so the JSON stays valid.
     args
         << u"--progress-template"_s
         << u"download:"_s + kProgressPrefix +

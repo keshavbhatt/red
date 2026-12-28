@@ -1,5 +1,5 @@
 // The injected bundle: every resource exists, parses as JavaScript, and the
-// profile-level installation works for both modes (ADR-006).
+// profile-level installation works for both modes.
 
 #include "web/script_bundle.h"
 

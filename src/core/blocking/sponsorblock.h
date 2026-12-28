@@ -8,7 +8,7 @@
 #include <QString>
 #include <QUrl>
 
-// Pure SponsorBlock helpers (FEATURES B6, ADR-007): request building and
+// Pure SponsorBlock helpers: request building and
 // response parsing. The HTTP client lives in services/.
 namespace red::core {
 

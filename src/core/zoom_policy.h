@@ -2,7 +2,7 @@
 
 #include <QSize>
 
-// Pure zoom rules shared by settings, the view and the window (FEATURES A6).
+// Pure zoom rules shared by settings, the view and the window.
 namespace red::core {
 
 inline constexpr double kMinZoom = 0.25;

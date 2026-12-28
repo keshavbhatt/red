@@ -88,7 +88,7 @@ enum class HardwareAcceleration
     Off,  ///< --disable-gpu
 };
 
-/// What Google's sign-in pages are told about the browser (ADR-008). Only
+/// What Google's sign-in pages are told about the browser. Only
 /// the User-Agent header on accounts.google.com / accounts.youtube.com is
 /// affected; YouTube itself always sees the sanitized Chrome UA.
 enum class SignInUserAgent
@@ -142,7 +142,7 @@ enum class FilenamePattern
     ChannelTitle, ///< Channel - Title.ext
 };
 
-/// What SponsorBlock does with a category (FEATURES B6).
+/// What SponsorBlock does with a category.
 enum class SponsorAction
 {
     Skip,
@@ -198,11 +198,11 @@ public:
     /// pastes.
     [[nodiscard]] bool middleClickScroll() const;
     void setMiddleClickScroll(bool enabled);
-    /// A two-finger touchpad swipe goes back and forward (public issue #18, ADR-022).
+    /// A two-finger touchpad swipe goes back and forward (public issue #18).
     /// On by default; never in TV mode.
     [[nodiscard]] bool swipeNavigation() const;
     void setSwipeNavigation(bool enabled);
-    /// "More apps from Ktechpit" in About (KtechpitApps module, ADR-025). On by default.
+    /// "More apps from Ktechpit" in About (KtechpitApps module). On by default.
     [[nodiscard]] bool showOtherApps() const;
     void setShowOtherApps(bool show);
     [[nodiscard]] StartPage startPage() const;
@@ -236,7 +236,7 @@ public:
     void setKeepScreenAwake(bool enabled);
     [[nodiscard]] MiniPlayerSize miniPlayerSize() const;
     void setMiniPlayerSize(MiniPlayerSize size);
-    /// Keep playing when the window is minimized/hidden (LESSONS V8).
+    /// Keep playing when the window is minimized/hidden.
     [[nodiscard]] bool playInBackground() const;
     void setPlayInBackground(bool enabled);
 
@@ -247,7 +247,7 @@ public:
     void setBlockTrackers(bool enabled);
     [[nodiscard]] bool hideShorts() const;
     void setHideShorts(bool enabled);
-    /// Return YouTube Dislike counts under the dislike button (FEATURES D14).
+    /// Return YouTube Dislike counts under the dislike button.
     [[nodiscard]] bool showDislikes() const;
     void setShowDislikes(bool enabled);
     [[nodiscard]] bool sponsorBlockEnabled() const;
@@ -258,7 +258,7 @@ public:
     [[nodiscard]] QHash<QString, SponsorAction> sponsorActions() const;
     [[nodiscard]] bool sponsorBlockMarkers() const;
     void setSponsorBlockMarkers(bool enabled);
-    /// Lifetime blocked-request counter (persisted by the interceptor owner, FEATURES B5).
+    /// Lifetime blocked-request counter (persisted by the interceptor owner).
     [[nodiscard]] quint64 blockedCount() const;
     void setBlockedCount(quint64 count);
 

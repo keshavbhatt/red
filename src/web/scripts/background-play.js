@@ -1,6 +1,6 @@
 // name:     background-play
-// purpose:  keep playback going when the window is hidden or minimized
-//           (FEATURES D7, LESSONS V8): YouTube pauses on visibilitychange.
+// purpose:  keep playback going when the window is hidden or minimized:
+//           YouTube pauses on visibilitychange.
 // depends:  document.visibilityState / hidden, the visibilitychange event
 // verified: 2026-09-06
 // on-fail:  no-op (YouTube pauses when hidden)

@@ -14,8 +14,8 @@ class QTemporaryFile;
 namespace red::core {
 
 /// Runs one yt-dlp process for one job and turns its output into typed
-/// events (ADR-005). Owns the cookies temp file for the lifetime of the
-/// process (ADR-006). Pure QtCore.
+/// events. Owns the cookies temp file for the lifetime of the
+/// process. Pure QtCore.
 class DownloadRunner : public QObject
 {
     Q_OBJECT

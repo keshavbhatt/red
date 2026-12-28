@@ -109,7 +109,7 @@ PopupWindow::PopupWindow(WebProfile& profile, QWidget* parent)
     m_fullScreenHint = new FullScreenHint(this);
     // Esc leaves full screen even while the web view holds keyboard focus (a
     // plain keyPressEvent never reaches us then); only active in full screen so
-    // it does not shadow Esc otherwise. FEATURES M3.
+    // it does not shadow Esc otherwise.
     m_exitFullScreen = new QShortcut(QKeySequence(Qt::Key_Escape), this);
     m_exitFullScreen->setContext(Qt::WindowShortcut);
     m_exitFullScreen->setEnabled(false);

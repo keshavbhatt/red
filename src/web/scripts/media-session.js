@@ -1,6 +1,6 @@
 // name:     media-session
 // purpose:  report what is playing to C++ (tray, MPRIS, screen inhibit,
-//           SponsorBlock — ADR-007) and execute media commands from C++.
+//           SponsorBlock) and execute media commands from C++.
 // depends:  the main <video> element; navigator.mediaSession.metadata (set by
 //           YouTube); the public player API on #movie_player /
 //           .html5-video-player (getVideoData, nextVideo, previousVideo, seekTo);

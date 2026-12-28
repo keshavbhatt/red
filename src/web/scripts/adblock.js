@@ -1,5 +1,5 @@
 // name:     adblock
-// purpose:  the response + cosmetic layers of ad blocking (ADR-003): strip ad
+// purpose:  the response + cosmetic layers of ad blocking: strip ad
 //           placements from player responses, ad renderers from feed/search/
 //           next responses, hide residual containers and the enforcement
 //           dialog, and fast-forward any ad that still starts in the player.

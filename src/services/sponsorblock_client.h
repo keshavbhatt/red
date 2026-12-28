@@ -16,7 +16,7 @@ class Settings;
 
 namespace red::services {
 
-/// Fetches SponsorBlock segments for a video (ADR-007), caching per video id
+/// Fetches SponsorBlock segments for a video, caching per video id
 /// for the session. Category policy comes from Settings; the result is the
 /// page-ready JSON array.
 class SponsorBlockClient : public QObject

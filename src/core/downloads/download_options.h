@@ -6,8 +6,8 @@
 #include <QString>
 #include <QStringList>
 
-// Everything a download job needs, and the pure mapping to yt-dlp arguments
-// (ADR-005). Built by the download dialog from the settings defaults, stored
+// Everything a download job needs, and the pure mapping to yt-dlp
+// arguments. Built by the download dialog from the settings defaults, stored
 // with the job so a retry reproduces the exact command.
 namespace red::core {
 

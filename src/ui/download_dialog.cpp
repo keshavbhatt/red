@@ -640,7 +640,7 @@ void DownloadDialog::presentScope()
     m_status->clear();
     populateFromInfo();
     if (m_info.isLive) {
-        // FEATURES E14 (LATER): recording a live stream needs its own UI.
+        // Recording a live stream would need its own UI.
         m_status->setText(tr("This is a live stream. Red can download it once the stream has ended."));
     }
 }

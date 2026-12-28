@@ -348,7 +348,7 @@ void MainWindow::connectWebView()
         m_actions->back->setEnabled(m_webView->history()->canGoBack());
         m_actions->forward->setEnabled(m_webView->history()->canGoForward());
     });
-    // SponsorBlock: the page asks, the client answers through the bridge (ADR-007).
+    // SponsorBlock: the page asks, the client answers through the bridge.
     auto* sponsor = new services::SponsorBlockClient(m_settings, this);
     connect(m_webView, &web::WebView::sponsorSegmentsRequested, sponsor,
             &services::SponsorBlockClient::request);
@@ -516,7 +516,7 @@ void MainWindow::applyChrome()
     m_tvExit->setActive(tv && !m_miniPlayer);
     placeDownloadsPanel();
     m_actions->downloads->setEnabled(!tv && !m_miniPlayer);
-    // The mini player only makes sense with a video on screen (FEATURES D6);
+    // The mini player only makes sense with a video on screen;
     // while it is on it stays enabled so it can always be turned off. YouTube
     // Music has its own player bar, so it is off there.
     const bool hasVideo = m_media->state().hasMedia() && !m_media->state().videoId.isEmpty();
@@ -976,7 +976,7 @@ void MainWindow::promptDownloadLimit(int requested, int remaining)
 
 void MainWindow::setupOtherApps()
 {
-    // "More apps from Ktechpit" in About (KtechpitApps module, ADR-025): the catalog fetches its
+    // "More apps from Ktechpit" in About (KtechpitApps module): the catalog fetches its
     // list in the background about once a week; the setting hides it everywhere.
     ktechpit::CatalogConfig config;
     config.hostAppId = u"red"_s;

@@ -5,7 +5,7 @@
 #include <QStringList>
 #include <QUrl>
 
-// Pure knowledge about the download engine's components (ADR-004): which
+// Pure knowledge about the download engine's components: which
 // release assets fit this machine, where they live, how versions compare.
 // The network side is services::EngineManager.
 namespace red::core {
@@ -54,7 +54,7 @@ struct EngineComponent
 /// searching `extraDirs` first. Empty when none.
 [[nodiscard]] QString detectSystemJsRuntime(const QStringList& extraDirs);
 /// ffmpeg on this machine (binary path), searching `extraDirs` first. Empty when
-/// none — ffmpeg is never downloaded (owner decision, ADR-004 revision): the
+/// none. ffmpeg is never downloaded: the
 /// snap/flatpak runtimes ship it and distro packages exist everywhere.
 [[nodiscard]] QString detectSystemFfmpeg(const QStringList& extraDirs);
 /// A one-line install hint for the running distro family ("sudo apt install ffmpeg").

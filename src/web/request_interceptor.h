@@ -12,8 +12,8 @@ namespace red::web {
 
 /// Profile-level interceptor (runs on the IO thread). Two jobs:
 ///  1. Network-layer ad/tracker blocking against an immutable BlockList
-///     snapshot (ADR-003) — no settings, no signals, no logging per request.
-///  2. TV mode's per-request User-Agent split (ADR-001): www.youtube.com gets
+///     snapshot: no settings, no signals, no logging per request.
+///  2. TV mode's per-request User-Agent split: www.youtube.com gets
 ///     the wire Cobalt UA, everything else the generic one.
 class RequestInterceptor : public QWebEngineUrlRequestInterceptor
 {

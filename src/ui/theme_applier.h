@@ -10,7 +10,7 @@ namespace red::ui {
 
 /// Pushes the ThemeService palette and Red style sheet onto the QApplication.
 /// Fusion style is used everywhere so the sheet renders identically across
-/// desktops (FEATURES D1).
+/// desktops.
 class ThemeApplier : public QObject
 {
     Q_OBJECT

@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 
-// Typed view of yt-dlp's -J output (ADR-005). Only the fields Red shows or
+// Typed view of yt-dlp's -J output. Only the fields Red shows or
 // decides on; everything else stays in the JSON.
 namespace red::core {
 

@@ -17,7 +17,7 @@ namespace red::core {
 
 class DownloadRunner;
 
-/// The persistent download list and its scheduler (FEATURES E6). Newest
+/// The persistent download list and its scheduler. Newest
 /// first. Runs at most `maxConcurrent` yt-dlp processes; everything else waits
 /// in Queued. Pure QtCore — the engine paths and cookies come from outside.
 class DownloadQueue : public QAbstractListModel

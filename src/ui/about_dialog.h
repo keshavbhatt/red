@@ -11,7 +11,7 @@ class ThemeService;
 
 namespace red::ui {
 
-/// About box: brand hero, links, and a copyable diagnostics panel (FEATURES S7).
+/// About box: brand hero, links, and a copyable diagnostics panel.
 class AboutDialog : public QDialog
 {
     Q_OBJECT

@@ -5,7 +5,7 @@
 #include <QSize>
 #include <QUrl>
 
-// Pure mini player rules (FEATURES D6): which window shape the content wants
+// Pure mini player rules: which window shape the content wants
 // and how big that window is for each size setting.
 namespace red::core {
 

@@ -8,7 +8,7 @@ namespace red::core {
 
 // Curated, small, and deliberately conservative: third-party ad and analytics
 // networks YouTube pages talk to. Nothing on googlevideo.com / ytimg.com /
-// gstatic.com is ever listed (LESSONS R2) — playback and thumbnails need them.
+// gstatic.com is ever listed: playback and thumbnails need them.
 QStringList BlockList::adHosts()
 {
     return {

@@ -1,6 +1,6 @@
 // name:     dislikes
-// purpose:  show the Return YouTube Dislike count under the dislike button
-//           (FEATURES D14). The count comes from C++ over the bridge.
+// purpose:  show the Return YouTube Dislike count under the dislike button.
+//           The count comes from C++ over the bridge.
 // depends:  __red.bridge (requestDislikes / dislikes); yt-navigate-finish;
 //           dislike-button-view-model (the segmented like/dislike control)
 // verified: 2026-09-06 against www.youtube.com

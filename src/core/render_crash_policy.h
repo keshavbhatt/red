@@ -4,7 +4,7 @@
 
 #include <chrono>
 
-// Decides what to do when Chromium's render process dies (FEATURES S12).
+// Decides what to do when Chromium's render process dies.
 // Pure: time is injected so it can be unit-tested. Reloads with growing
 // delays; after `maxRetries` crashes inside `window` it gives up and lets the
 // UI ask the user instead of looping (W#102).

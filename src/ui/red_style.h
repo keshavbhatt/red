@@ -5,13 +5,13 @@
 
 namespace red::ui {
 
-/// Red's brand tokens (DESIGN.md §1), per scheme. The single source of truth
+/// Red's brand tokens, per scheme. The single source of truth
 /// for every colour the native chrome paints — the style sheet, the rail, the
 /// download cards and the dialogs all read from here.
 struct Tokens
 {
     // YouTube's colour roles: red only for small brand marks, the inverted
-    // pill for primary actions, blue for controls and selection (ADR-017).
+    // pill for primary actions, blue for controls and selection.
     QColor brand;     ///< YouTube red: progress, badges, the active mode glyph
     QColor brandText; ///< glyphs on a brand badge
     QColor primary;   ///< primary buttons and the rail's Download pill

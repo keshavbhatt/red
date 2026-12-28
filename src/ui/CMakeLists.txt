@@ -1,5 +1,5 @@
 # ui: QtWidgets layer. May use everything. Nothing depends on it except app/.
-# No .ui files — widgets are built in code (see CODING_STANDARDS.md §5).
+# No .ui files — widgets are built in code.
 
 qt_add_library(red_ui STATIC
     about_dialog.cpp

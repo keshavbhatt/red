@@ -42,7 +42,7 @@ public:
 
     /// Loads the mode's start page (desktop: per StartPage setting; TV: Leanback).
     void loadStart();
-    /// Switches the mode (ADR-001, ADR-013) and reloads: `target` when given,
+    /// Switches the mode and reloads: `target` when given,
     /// else the current video carried across, else the mode's start page.
     void setMode(core::AppMode mode, std::optional<QUrl> target = std::nullopt);
     [[nodiscard]] core::AppMode mode() const;
@@ -53,9 +53,9 @@ public:
     void zoomStep(int direction); ///< +1 / -1, persists to settings
     void zoomReset();
 
-    /// Puts the page into / out of mini-player state (FEATURES D6).
+    /// Puts the page into / out of mini-player state.
     void setMiniPlayer(bool on);
-    /// Media control from tray / MPRIS (ADR-007).
+    /// Media control from tray / MPRIS.
     void mediaCommand(const QString& command, double argument = 0);
     [[nodiscard]] const core::MediaState& mediaState() const { return m_media; }
     /// The video/playlist/channel URL the Download button should act on:
@@ -92,7 +92,7 @@ protected:
     void contextMenuEvent(QContextMenuEvent* event) override;
     void childEvent(QChildEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
-    /// Scroll the page did not use comes back here (two-finger swipe, ADR-022).
+    /// Scroll the page did not use comes back here (two-finger swipe).
     void wheelEvent(QWheelEvent* event) override;
 
 private:

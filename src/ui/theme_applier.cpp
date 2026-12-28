@@ -40,7 +40,7 @@ void ThemeApplier::apply()
 {
     QApplication::setPalette(m_theme.palette());
     qApp->setStyleSheet(redStyleSheet(m_theme.isDark()));
-    // The page follows theme-control.js (FEATURES D1); the Qt colour scheme is
+    // The page follows theme-control.js; the Qt colour scheme is
     // still pushed so prefers-color-scheme agrees in "System" mode.
     QStyleHints* hints = QApplication::styleHints();
     if (m_theme.followsSystem()) {

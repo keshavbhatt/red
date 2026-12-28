@@ -1,6 +1,6 @@
 // name:     tv/leanback-fixes
-// purpose:  the Leanback command hook and the tweaks that keep TV mode usable
-//           (FEATURES T8, T15): EXIT_APP/RELOAD_PAGE go to C++,
+// purpose:  the Leanback command hook and the tweaks that keep TV mode usable:
+//           EXIT_APP/RELOAD_PAGE go to C++,
 //           the playback-cap and player error pop-ups are handled, mouse support
 //           (enableTouchSupport) and voice search are switched on, direct
 //           sign-in off, low-memory mode per setting, and a native toast API

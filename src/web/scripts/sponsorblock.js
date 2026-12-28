@@ -1,6 +1,6 @@
 // name:     sponsorblock
-// purpose:  skip / mark SponsorBlock segments for the current video (FEATURES
-//           B6, T10). Segments come from C++ over the bridge (ADR-007) so the
+// purpose:  skip / mark SponsorBlock segments for the current video.
+//           Segments come from C++ over the bridge so the
 //           page's connect-src CSP is never involved.
 // depends:  __red.bridge (requestSponsorSegments / sponsorSegments);
 //           yt-navigate-finish (desktop) / hashchange (TV); the <video>

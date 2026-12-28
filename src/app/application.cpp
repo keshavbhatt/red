@@ -111,7 +111,7 @@ QString Application::gpuProbeMarkerPath() const
 
 void Application::evaluateGpuStability()
 {
-    // W-ADR-032: detect a GPU that brings the app down early. Under Automatic we
+    // detect a GPU that brings the app down early. Under Automatic we
     // drop a probe marker; a clean quit (and the stability timer) removes it.
     // Finding it at startup means the previous trial crashed before proving
     // stable — after two strikes we fall back to software rendering.
@@ -162,7 +162,7 @@ void Application::applyChromiumFlags()
         core::chromiumFlags(m_settings->hardwareAcceleration(), m_settings->gpuAutoDisabled(),
                             m_settings->hardwareVideoDecode(), m_settings->middleClickScroll());
     // In a snap we pass --no-sandbox here (isolation comes from snap
-    // confinement, W-ADR-008) and merge the user's value so the expert escape
+    // confinement) and merge the user's value so the expert escape
     // hatch keeps working inside the snap.
     if (qEnvironmentVariableIsSet("SNAP")) {
         ours << u"--no-sandbox"_s;

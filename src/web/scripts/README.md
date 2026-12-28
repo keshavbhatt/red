@@ -10,7 +10,7 @@ JavaScript injected into YouTube (desktop), YouTube Leanback (TV mode) and YouTu
 * Every other file starts with a header block (name / purpose / depends / verified / on-fail),
   is wrapped in an IIFE with `try/catch`, and reports failures through
   `window.__red.report(name, error)` → `web::Bridge::scriptFailed` → `red.web.js` log.
-* Only the *stable tier* is allowed (CODING_STANDARDS §7): standard APIs, our own CSS,
+* Only the *stable tier* is allowed: standard APIs, our own CSS,
   InnerTube field names, YouTube's public player API, semantic element tags.
 
 | File | Mode | Feature |

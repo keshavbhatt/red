@@ -1,6 +1,6 @@
 // name:     tv/identification
 // purpose:  after Leanback let us in as a PS4, tell it we are a desktop Chrome
-//           called "Red" (FEATURES T7) — avoids Cobalt-only
+//           called "Red". This avoids Cobalt-only
 //           behaviours (licence screen, Widevine assumptions) and labels the
 //           device sensibly in the account's device list.
 // depends:  window.environment, window.ytcfg.data_.INNERTUBE_CONTEXT.client,

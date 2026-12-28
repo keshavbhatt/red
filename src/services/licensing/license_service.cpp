@@ -47,7 +47,7 @@ LicenseService::~LicenseService() = default;
 void LicenseService::start()
 {
 #ifdef QT_DEBUG
-    // Debug builds only (ADR-010): RED_DEBUG_LICENSE=pro|trial|free|neterr
+    // Debug builds only: RED_DEBUG_LICENSE=pro|trial|free|neterr
     // drives the module's simulated states so the gate can be exercised.
     if (const QString sim = qEnvironmentVariable("RED_DEBUG_LICENSE"); !sim.isEmpty()) {
         using S = AccountLicenseManager::DebugLicenseState;

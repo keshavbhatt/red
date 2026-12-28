@@ -5,7 +5,7 @@
 
 #include <optional>
 
-// Pure classification of YouTube URL shapes (LESSONS R13). Everything the
+// Pure classification of YouTube URL shapes. Everything the
 // download flow, the rail's Download button and the navigation policy need to
 // know about a URL is decided here, with tests.
 namespace red::core {

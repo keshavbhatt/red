@@ -112,8 +112,8 @@ src/app       Application object, CLI, single instance
 tests/        Qt Test suites (unit and offscreen smoke)
 ```
 
-`DOCS/` holds the feature contract, the design, the decisions and the progress log; start
-with `DOCS/README.md`. The public materials published before Red 10 are on the
+Contributor docs are in [`docs/`](docs/), starting with the
+[coding standards](docs/CODING_STANDARDS.md). The public materials published before Red 10 are on the
 `archive-2020` branch.
 
 ## Licence

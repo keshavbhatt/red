@@ -1,5 +1,5 @@
 // name:     codec-preference
-// purpose:  steer YouTube's codec choice (FEATURES D4, h264ify-style): hide
+// purpose:  steer YouTube's codec choice (h264ify-style): hide
 //           the codecs the user does not want from MediaSource/canPlayType so
 //           the player picks the next best. H.264 costs a fraction of the CPU
 //           of VP9/AV1 software decode.

@@ -36,7 +36,7 @@ class DownloadsPanel;
 class EngineSetupDialog;
 class ThumbnailCache;
 
-/// Owns everything download-related (FEATURES E1–E13) and wires it to the
+/// Owns everything download-related and wires it to the
 /// panel: the engine manager, the probe, the queue, cookies, dialogs and
 /// completion notifications. The window only asks it to download a URL or
 /// show the panel.

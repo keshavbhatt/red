@@ -8,7 +8,7 @@
 
 class QTemporaryFile;
 
-// Netscape cookie-file export for yt-dlp (ADR-006). Pure formatting plus a
+// Netscape cookie-file export for yt-dlp. Pure formatting plus a
 // helper that writes a private temp file.
 namespace red::services {
 

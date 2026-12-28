@@ -6,7 +6,7 @@
 
 namespace red::platform {
 
-/// Keeps the screen awake while a video plays (FEATURES D8). Linux talks to
+/// Keeps the screen awake while a video plays. Linux talks to
 /// org.freedesktop.ScreenSaver; elsewhere this is a no-op.
 class ScreenInhibitor : public QObject
 {

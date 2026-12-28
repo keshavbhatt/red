@@ -6,7 +6,7 @@
 #include <QJsonObject>
 #include <QString>
 
-// One entry of the download queue (FEATURES E6). Pure data + JSON; the
+// One entry of the download queue. Pure data + JSON; the
 // process is driven by DownloadRunner, the list by DownloadQueue.
 namespace red::core {
 

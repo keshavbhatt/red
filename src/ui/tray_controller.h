@@ -17,7 +17,7 @@ namespace red::ui {
 
 class Actions;
 
-/// System tray icon with playback controls and the app menu (FEATURES S4).
+/// System tray icon with playback controls and the app menu.
 /// Never the only way back to the window: callers must check isAvailable()
 /// before hiding.
 class TrayController : public QObject

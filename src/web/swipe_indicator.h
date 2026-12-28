@@ -6,7 +6,7 @@ class QVariantAnimation;
 
 namespace red::web {
 
-/// The arrow that slides in from the edge of the page during a two-finger swipe (ADR-022), as
+/// The arrow that slides in from the edge of the page during a two-finger swipe, as
 /// in Chrome: from the left for Back, from the right for Forward, with a soft ring behind it that
 /// grows with the swipe. Once letting go would navigate, it turns Red's red; when the swipe
 /// fires it stays red for a moment and fades. Lives over the web view, never takes input.

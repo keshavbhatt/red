@@ -6,11 +6,11 @@ namespace red::web {
 
 QString errorPageHtml(bool dark, const QString& title, const QString& detail)
 {
-    // Red's brand tokens (DESIGN.md §1).
+    // Red's brand tokens.
     const QString bg = dark ? u"#0f0f0f"_s : u"#ffffff"_s;
     const QString fg = dark ? u"#f1f1f1"_s : u"#0f0f0f"_s;
     const QString muted = dark ? u"#aaaaaa"_s : u"#606060"_s;
-    // YouTube's roles (ADR-017): red for the mark, the inverted pill for the button.
+    // YouTube's roles: red for the mark, the inverted pill for the button.
     const QString brand = u"#ff0033"_s;
     const QString ring = dark ? u"rgba(255,0,51,0.16)"_s : u"rgba(255,0,51,0.12)"_s;
     const QString primary = dark ? u"#f1f1f1"_s : u"#0f0f0f"_s;
