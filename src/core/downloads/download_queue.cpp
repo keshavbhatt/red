@@ -494,7 +494,7 @@ void DownloadQueue::handleFinished(quint64 id, bool ok, int exitCode, const QStr
             // it as finished with a note rather than hiding the output.
             j->state = DownloadState::Completed;
             if (!ok) {
-                j->error = u"Some items could not be downloaded."_s;
+                j->error = tr("Some items could not be downloaded.");
             }
             // The progress counters covered one stream at a time; report the
             // files that actually landed on disk.

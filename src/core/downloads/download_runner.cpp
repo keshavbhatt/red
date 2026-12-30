@@ -33,7 +33,7 @@ DownloadRunner::DownloadRunner(quint64 jobId, QString program, QStringList argum
         if (error == QProcess::FailedToStart) {
             qCWarning(lcDownloads) << "job" << m_jobId << "failed to start" << m_program;
             Q_EMIT finished(m_jobId, false, -1,
-                            u"Could not start the download engine (%1)."_s.arg(m_program));
+                            tr("Could not start the download engine (%1).").arg(m_program));
         }
     });
 }

@@ -288,6 +288,33 @@ void Settings::setDownloadsPanelOpen(bool open)
 
 // ---- general/ --------------------------------------------------------------
 
+InterfaceLanguage Settings::interfaceLanguage() const
+{
+    const QString language = stringValue(keys::kInterfaceLanguage);
+    if (language == u"en") {
+        return InterfaceLanguage::English;
+    }
+    if (language == u"pt-BR") {
+        return InterfaceLanguage::PortugueseBrazil;
+    }
+    return InterfaceLanguage::System;
+}
+
+void Settings::setInterfaceLanguage(InterfaceLanguage language)
+{
+    switch (language) {
+    case InterfaceLanguage::System:
+        m_store->remove(keys::kInterfaceLanguage);
+        break;
+    case InterfaceLanguage::English:
+        m_store->setValue(keys::kInterfaceLanguage, u"en"_s);
+        break;
+    case InterfaceLanguage::PortugueseBrazil:
+        m_store->setValue(keys::kInterfaceLanguage, u"pt-BR"_s);
+        break;
+    }
+}
+
 StartMode Settings::startMode() const
 {
     if (!m_store->contains(keys::kStartMode)) {

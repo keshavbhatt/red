@@ -2,6 +2,7 @@
 
 #include "core/youtube_url.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLocale>
@@ -213,8 +214,9 @@ MediaInfo parseMediaInfo(const QByteArray& json, QString* error)
     const QJsonDocument doc = QJsonDocument::fromJson(json, &parseError);
     if (!doc.isObject()) {
         if (error != nullptr) {
-            *error = parseError.error == QJsonParseError::NoError ? u"not a JSON object"_s
-                                                                  : parseError.errorString();
+            *error = parseError.error == QJsonParseError::NoError
+                         ? QCoreApplication::translate("MediaInfo", "not a JSON object")
+                         : parseError.errorString();
         }
         return {};
     }

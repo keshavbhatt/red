@@ -27,6 +27,7 @@ inline constexpr QLatin1StringView kDownloadsPanelOpen{"window/downloadsPanelOpe
 // were saved but never read after a restart; Settings migrates them.
 inline constexpr QLatin1StringView kStartMode{"app/startMode"};
 inline constexpr QLatin1StringView kStartPage{"app/startPage"};
+inline constexpr QLatin1StringView kInterfaceLanguage{"app/interfaceLanguage"};
 inline constexpr QLatin1StringView kMiddleClickScroll{"app/middleClickScroll"};
 inline constexpr QLatin1StringView kSwipeNavigation{"app/swipeNavigation"};
 inline constexpr QLatin1StringView kShowOtherApps{"app/showOtherApps"};

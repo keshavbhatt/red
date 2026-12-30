@@ -1,5 +1,6 @@
 #include "core/downloads/download_options.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QJsonArray>
 
@@ -44,7 +45,7 @@ QString qualityLabel(VideoQuality quality)
 {
     switch (quality) {
     case VideoQuality::Best:
-        return u"Best available"_s;
+        return QCoreApplication::translate("DownloadOptions", "Best available");
     case VideoQuality::Q2160:
         return u"2160p (4K)"_s;
     case VideoQuality::Q1440:
